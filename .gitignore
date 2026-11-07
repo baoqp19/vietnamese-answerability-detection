@@ -1,0 +1,59 @@
+# Python và môi trường
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+.ipython/
+
+# Dữ liệu
+/data/*
+!/data/raw/
+!/data/interim/
+!/data/processed/
+/data/raw/*
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Artifacts thực nghiệm
+/models/*
+!/models/.gitkeep
+/results/*
+!/results/figures/
+!/results/metrics/
+!/results/error_analysis/
+/results/figures/*
+!/results/figures/.gitkeep
+/results/metrics/*
+!/results/metrics/.gitkeep
+/results/error_analysis/*
+!/results/error_analysis/.gitkeep
+*.log
+
+# Bí mật và file tạm
+.env
+.env.*
+!.env.example
+.aws/
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+~$*
+
+# Tài liệu làm việc cục bộ
+CODEX_START_PROMPT.md
+CODEX_TASKS_NLP.md
+TASK_PROGRESS.md
