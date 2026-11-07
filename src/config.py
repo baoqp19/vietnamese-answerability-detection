@@ -11,9 +11,9 @@ MODELS_DIR = PROJECT_ROOT / "models"
 RESULTS_DIR = PROJECT_ROOT / "results"
 
 DATASET_PATHS = {
-    "train": DATA_DIR / "train-00000-of-00001.parquet",
-    "validation": DATA_DIR / "validation-00000-of-00001.parquet",
-    "test": DATA_DIR / "test-00000-of-00001.parquet",
+    "train": RAW_DIR / "train-00000-of-00001.parquet",
+    "validation": RAW_DIR / "validation-00000-of-00001.parquet",
+    "test": RAW_DIR / "test-00000-of-00001.parquet",
 }
 
 RANDOM_STATE = 42

@@ -44,7 +44,7 @@ Dataset: **UIT-ViQuAD 2.0**, gồm ba file Parquet tương ứng với train, va
 Nguồn tham chiếu: [UIT-ViQuAD 2.0 trên Hugging Face](https://huggingface.co/datasets/taidng/UIT-ViQuAD2.0).
 
 Đường dẫn được khai báo trong `src/config.py`.
-Các file hiện có nằm tại `data/raw` và được giữ nguyên nội dung.
+Các file dữ liệu gốc nằm tại `data/raw/` và được lưu cùng repository.
 
 Các cột cần xác thực khi đọc dữ liệu:
 
@@ -181,7 +181,7 @@ Với đầu vào rỗng hoặc thiếu artifact, demo hiển thị thông báo 
 | NFR-03 | Sau khi cài dependencies và có dataset, pipeline chạy cục bộ mà không cần mạng. |
 | NFR-04 | Giữ ma trận đặc trưng ở dạng sparse; tránh chuyển toàn bộ TF-IDF sang dense. |
 | NFR-05 | Logic dùng lại đặt trong `src/`; notebook phục vụ phân tích và diễn giải. |
-| NFR-06 | Dữ liệu, mô hình, môi trường ảo và thông tin bí mật được loại khỏi Git. |
+| NFR-06 | Dữ liệu trung gian, dữ liệu đã xử lý, mô hình, môi trường ảo và thông tin bí mật được loại khỏi Git. |
 | NFR-07 | Kiểm thử tập trung vào nhãn, schema, tiền xử lý và tính nhất quán của pipeline. |
 | NFR-08 | Metrics, biểu đồ và kết luận có nguồn từ thực nghiệm có thể tái lập. |
 
