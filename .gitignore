@@ -1,4 +1,5 @@
 # Python và môi trường
+.vscode/
 .venv/
 venv/
 env/

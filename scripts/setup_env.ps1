@@ -21,6 +21,8 @@ if (-not (Test-Path -LiteralPath $environmentPython)) {
 if (-not $SkipInstall) {
     & $environmentPython -m pip install -r (Join-Path $projectRoot "requirements.txt")
     if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed." }
+    & $environmentPython -m ipykernel install --prefix $environmentDirectory --name viquad-nlp --display-name "Python (viquad-nlp)"
+    if ($LASTEXITCODE -ne 0) { throw "Kernel registration failed." }
 }
 
 Write-Host "Environment ready: $environmentPython"

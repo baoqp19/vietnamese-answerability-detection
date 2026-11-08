@@ -23,3 +23,5 @@ docs/          Tài liệu
 ```
 
 Tài liệu yêu cầu dự án: [PRD](docs/PRD.md).
+
+Phân tích dữ liệu: [Báo cáo EDA](docs/EDA.md) và [notebook](notebooks/01_EDA.ipynb).
