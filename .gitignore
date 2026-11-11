@@ -17,19 +17,6 @@ htmlcov/
 .ipynb_checkpoints/
 .ipython/
 
-# Dữ liệu
-/data/*
-!/data/raw/
-!/data/interim/
-!/data/processed/
-/data/raw/*
-!/data/raw/*.parquet
-!/data/raw/.gitkeep
-/data/interim/*
-!/data/interim/.gitkeep
-/data/processed/*
-!/data/processed/.gitkeep
-
 # Artifacts thực nghiệm
 /models/*
 !/models/.gitkeep

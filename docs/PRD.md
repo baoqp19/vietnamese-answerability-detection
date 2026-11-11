@@ -181,7 +181,7 @@ Với đầu vào rỗng hoặc thiếu artifact, demo hiển thị thông báo 
 | NFR-03 | Sau khi cài dependencies và có dataset, pipeline chạy cục bộ mà không cần mạng. |
 | NFR-04 | Giữ ma trận đặc trưng ở dạng sparse; tránh chuyển toàn bộ TF-IDF sang dense. |
 | NFR-05 | Logic dùng lại đặt trong `src/`; notebook phục vụ phân tích và diễn giải. |
-| NFR-06 | Dữ liệu trung gian, dữ liệu đã xử lý, mô hình, môi trường ảo và thông tin bí mật được loại khỏi Git. |
+| NFR-06 | Dữ liệu gốc, trung gian, đã xử lý và metadata được quản lý trong Git; mô hình, môi trường ảo và thông tin bí mật được loại khỏi Git. |
 | NFR-07 | Kiểm thử tập trung vào nhãn, schema, tiền xử lý và tính nhất quán của pipeline. |
 | NFR-08 | Metrics, biểu đồ và kết luận có nguồn từ thực nghiệm có thể tái lập. |
 

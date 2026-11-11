@@ -25,3 +25,5 @@ docs/          Tài liệu
 Tài liệu yêu cầu dự án: [PRD](docs/PRD.md).
 
 Phân tích dữ liệu: [Báo cáo EDA](docs/EDA.md) và [notebook](notebooks/01_EDA.ipynb).
+
+Làm sạch dữ liệu: [Data Cleaning](docs/DATA_CLEANING.md) và [notebook](notebooks/02_Data_Cleaning.ipynb).

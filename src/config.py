@@ -17,6 +17,7 @@ DATASET_PATHS = {
 }
 
 RANDOM_STATE = 42
+PROCESSED_PATHS = {split: PROCESSED_DIR / f"{split}.parquet" for split in DATASET_PATHS}
 TEXT_COLUMNS = ("question", "context")
 TARGET_COLUMN = "is_impossible"
 LABEL_NAMES = {0: "answerable", 1: "unanswerable"}

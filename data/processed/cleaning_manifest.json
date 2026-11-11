@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-11-11T15:06:30.952909+00:00",
+  "python": "3.11.17",
+  "packages": {
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1"
+  },
+  "label_mapping": {
+    "0": "answerable",
+    "1": "unanswerable"
+  },
+  "rules": {
+    "train_validation": "remove missing/blank question or context and missing label",
+    "test": "retain every row and recorded label, including duplicates",
+    "text": "preserve original text; no normalization or word segmentation",
+    "duplicates": "retain all duplicate rows",
+    "invalid_types": "fail validation; no automatic coercion"
+  },
+  "splits": {
+    "train": {
+      "source_file": "train-00000-of-00001.parquet",
+      "source_sha256": "6e68a0c8fb6fa3c7f89e5b3825e3b3e96fd66913db89a9bdfcaf8fa2b5469e19",
+      "output_file": "train.parquet",
+      "output_sha256": "87002dd2e7e56306957558e731175245029b19016f70b5ae1122714a3c1e929f",
+      "annotation_review_required": false
+    },
+    "validation": {
+      "source_file": "validation-00000-of-00001.parquet",
+      "source_sha256": "8c81bdd75bd39eeff98df769f2282453397fa8c7004085e4fe3fc6e419733ae0",
+      "output_file": "validation.parquet",
+      "output_sha256": "3b458fa5b86a04972c82ae5ef72d582b9bada1a6fb37529945583e7a36c2eb15",
+      "annotation_review_required": false
+    },
+    "test": {
+      "source_file": "test-00000-of-00001.parquet",
+      "source_sha256": "e6453e0fa0bc94128579b37a9ca4e8381c5301960944ca6399dccc85a785a805",
+      "output_file": "test.parquet",
+      "output_sha256": "3ec181d625fa6369b160db2cabdd4abdc133d459298f10cb7d94aecf96b61613",
+      "annotation_review_required": true
+    }
+  }
+}
