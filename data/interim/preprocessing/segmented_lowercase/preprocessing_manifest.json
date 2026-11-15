@@ -1,0 +1,66 @@
+{
+  "generated_at_utc": "2026-11-15T13:48:43.337096+00:00",
+  "python": "3.12.0",
+  "packages": {
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "underthesea": "9.5.0",
+    "underthesea_core": "3.3.2"
+  },
+  "variant": "segmented_lowercase",
+  "config": {
+    "unicode_nfc": true,
+    "normalize_whitespace": true,
+    "lowercase": true,
+    "word_segmentation": true
+  },
+  "underthesea_use_token_normalize": false,
+  "segmentation_character_policy": "restore original Eth characters; reject unexpected character changes",
+  "processing_order": [
+    "unicode_nfc",
+    "normalize_whitespace",
+    "word_segmentation",
+    "lowercase"
+  ],
+  "input_columns": [
+    "question",
+    "context"
+  ],
+  "output_columns": [
+    "question_preprocessed",
+    "context_preprocessed"
+  ],
+  "token_unit": "underthesea words and punctuation; multi-syllable words joined by underscore",
+  "test_usage": "stateless transformation only; recorded test labels remain unverified",
+  "answer_offsets": "answer_start refers to the original context only",
+  "splits": {
+    "train": {
+      "source_file": "train.parquet",
+      "source_sha256": "87002dd2e7e56306957558e731175245029b19016f70b5ae1122714a3c1e929f",
+      "output_file": "train.parquet",
+      "output_sha256": "f3ff85b91f14b1f54edf69e76959ec4308d120757ca239edc481cea195588093",
+      "rows": 28454,
+      "original_columns_preserved": true,
+      "annotation_review_required": false
+    },
+    "validation": {
+      "source_file": "validation.parquet",
+      "source_sha256": "3b458fa5b86a04972c82ae5ef72d582b9bada1a6fb37529945583e7a36c2eb15",
+      "output_file": "validation.parquet",
+      "output_sha256": "ce3f82c3e2fbb3ccdfb03852877c945458f8b35e4933c838c76232f44f49275a",
+      "rows": 3814,
+      "original_columns_preserved": true,
+      "annotation_review_required": false
+    },
+    "test": {
+      "source_file": "test.parquet",
+      "source_sha256": "3ec181d625fa6369b160db2cabdd4abdc133d459298f10cb7d94aecf96b61613",
+      "output_file": "test.parquet",
+      "output_sha256": "07561f67fa237ffcfe643da61a55bf16c1ee02611f5b74d3765fe9ed21f12809",
+      "rows": 7301,
+      "original_columns_preserved": true,
+      "annotation_review_required": true
+    }
+  }
+}

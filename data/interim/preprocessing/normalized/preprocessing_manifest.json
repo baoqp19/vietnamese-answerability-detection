@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-11-15T13:52:24.562201+00:00",
+  "python": "3.12.0",
+  "packages": {
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1"
+  },
+  "variant": "normalized",
+  "config": {
+    "unicode_nfc": true,
+    "normalize_whitespace": true,
+    "lowercase": false,
+    "word_segmentation": false
+  },
+  "underthesea_use_token_normalize": null,
+  "segmentation_character_policy": null,
+  "processing_order": [
+    "unicode_nfc",
+    "normalize_whitespace",
+    "word_segmentation",
+    "lowercase"
+  ],
+  "input_columns": [
+    "question",
+    "context"
+  ],
+  "output_columns": [
+    "question_preprocessed",
+    "context_preprocessed"
+  ],
+  "token_unit": "whitespace-separated units, not segmented Vietnamese words",
+  "test_usage": "stateless transformation only; recorded test labels remain unverified",
+  "answer_offsets": "answer_start refers to the original context only",
+  "splits": {
+    "train": {
+      "source_file": "train.parquet",
+      "source_sha256": "87002dd2e7e56306957558e731175245029b19016f70b5ae1122714a3c1e929f",
+      "output_file": "train.parquet",
+      "output_sha256": "c0d94622ca7b0160523836ef2064ebe9c024e1b741d00a0f52be1c85d5e3a906",
+      "rows": 28454,
+      "original_columns_preserved": true,
+      "annotation_review_required": false
+    },
+    "validation": {
+      "source_file": "validation.parquet",
+      "source_sha256": "3b458fa5b86a04972c82ae5ef72d582b9bada1a6fb37529945583e7a36c2eb15",
+      "output_file": "validation.parquet",
+      "output_sha256": "e0cfc57135efbbe0d5858547df584189d1a4c623ecd3f392d7fc5549cc9769d5",
+      "rows": 3814,
+      "original_columns_preserved": true,
+      "annotation_review_required": false
+    },
+    "test": {
+      "source_file": "test.parquet",
+      "source_sha256": "3ec181d625fa6369b160db2cabdd4abdc133d459298f10cb7d94aecf96b61613",
+      "output_file": "test.parquet",
+      "output_sha256": "54f167d5ec7be10c6815b426930dcbfabaf291293243fc29aff44da7769fbdb8",
+      "rows": 7301,
+      "original_columns_preserved": true,
+      "annotation_review_required": true
+    }
+  }
+}

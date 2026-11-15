@@ -27,3 +27,24 @@ Tài liệu yêu cầu dự án: [PRD](docs/PRD.md).
 Phân tích dữ liệu: [Báo cáo EDA](docs/EDA.md) và [notebook](notebooks/01_EDA.ipynb).
 
 Làm sạch dữ liệu: [Data Cleaning](docs/DATA_CLEANING.md) và [notebook](notebooks/02_Data_Cleaning.ipynb).
+
+Tiền xử lý tiếng Việt: [NLP Preprocessing](docs/NLP_PREPROCESSING.md) và
+[notebook](notebooks/03_NLP_Preprocessing.ipynb).
+
+## Chạy tiền xử lý tiếng Việt
+
+Tạo môi trường và cài dependencies (Python 3.11/3.12):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup_env.ps1
+.\.venv\Scripts\python.exe -m scripts.run_preprocessing --variants raw normalized lowercase segmented segmented_lowercase
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Đầu vào là ba file `data/processed/*.parquet`. Mỗi cấu hình được lưu riêng
+trong `data/interim/preprocessing/<variant>/`, gồm Parquet, bảng thống kê và
+manifest. Văn bản gốc, thứ tự hàng và nhãn được giữ nguyên; hai cột mới là
+`question_preprocessed` và `context_preprocessed`. Nếu không truyền `--variants`,
+lệnh chỉ chạy `normalized` (NFC/khoảng trắng, giữ chữ hoa, không tách từ).
+
+Nhãn test hiện tại vẫn cần xác minh; tiền xử lý không xác nhận lại nhãn.

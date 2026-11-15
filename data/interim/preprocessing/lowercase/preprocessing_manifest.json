@@ -1,0 +1,66 @@
+{
+  "generated_at_utc": "2026-11-15T13:47:03.492946+00:00",
+  "python": "3.12.0",
+  "packages": {
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "underthesea": "9.5.0",
+    "underthesea_core": "3.3.2"
+  },
+  "variant": "lowercase",
+  "config": {
+    "unicode_nfc": true,
+    "normalize_whitespace": true,
+    "lowercase": true,
+    "word_segmentation": false
+  },
+  "underthesea_use_token_normalize": null,
+  "segmentation_character_policy": null,
+  "processing_order": [
+    "unicode_nfc",
+    "normalize_whitespace",
+    "word_segmentation",
+    "lowercase"
+  ],
+  "input_columns": [
+    "question",
+    "context"
+  ],
+  "output_columns": [
+    "question_preprocessed",
+    "context_preprocessed"
+  ],
+  "token_unit": "whitespace-separated units, not segmented Vietnamese words",
+  "test_usage": "stateless transformation only; recorded test labels remain unverified",
+  "answer_offsets": "answer_start refers to the original context only",
+  "splits": {
+    "train": {
+      "source_file": "train.parquet",
+      "source_sha256": "87002dd2e7e56306957558e731175245029b19016f70b5ae1122714a3c1e929f",
+      "output_file": "train.parquet",
+      "output_sha256": "dff7781501bea5ee316c7ec7c1b1a7f70041d0f87a339f032b7cc0276bcbbe06",
+      "rows": 28454,
+      "original_columns_preserved": true,
+      "annotation_review_required": false
+    },
+    "validation": {
+      "source_file": "validation.parquet",
+      "source_sha256": "3b458fa5b86a04972c82ae5ef72d582b9bada1a6fb37529945583e7a36c2eb15",
+      "output_file": "validation.parquet",
+      "output_sha256": "ab6741e3eab7b3cc562177f8203ee397c9457c9a2765d2ba23c11fa6a93dd122",
+      "rows": 3814,
+      "original_columns_preserved": true,
+      "annotation_review_required": false
+    },
+    "test": {
+      "source_file": "test.parquet",
+      "source_sha256": "3ec181d625fa6369b160db2cabdd4abdc133d459298f10cb7d94aecf96b61613",
+      "output_file": "test.parquet",
+      "output_sha256": "dd20feed3f7a4c1cf8c914a6b09fa65c9b6ccf8e40c498cbb40b2ecae496f8e1",
+      "rows": 7301,
+      "original_columns_preserved": true,
+      "annotation_review_required": true
+    }
+  }
+}

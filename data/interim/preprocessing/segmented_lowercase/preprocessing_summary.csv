@@ -1,0 +1,7 @@
+﻿variant,split,column,rows,changed_rows,missing_before,missing_after,blank_before,blank_after,whitespace_units_before,whitespace_units_after
+segmented_lowercase,train,question,28454,28454,0,0,0,0,416722,338455
+segmented_lowercase,train,context,28454,28454,0,0,0,0,5138956,4274369
+segmented_lowercase,validation,question,3814,3814,0,0,0,0,54298,44892
+segmented_lowercase,validation,context,3814,3814,0,0,0,0,651093,547287
+segmented_lowercase,test,question,7301,7301,0,0,0,0,105358,86539
+segmented_lowercase,test,context,7301,7301,0,0,0,0,1290692,1092964

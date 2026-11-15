@@ -1,0 +1,7 @@
+﻿variant,split,column,rows,changed_rows,missing_before,missing_after,blank_before,blank_after,whitespace_units_before,whitespace_units_after
+normalized,train,question,28454,98,0,0,0,0,416722,416722
+normalized,train,context,28454,0,0,0,0,0,5138956,5138956
+normalized,validation,question,3814,7,0,0,0,0,54298,54298
+normalized,validation,context,3814,0,0,0,0,0,651093,651093
+normalized,test,question,7301,47,0,0,0,0,105358,105358
+normalized,test,context,7301,28,0,0,0,0,1290692,1290692
