@@ -1,0 +1,52 @@
+{
+  "examples": [
+    {
+      "source_row": 0,
+      "question": "Paris đạt được thành quả gì sau khoảng 4 thế kỷ tính từ ngày Cách mạng Pháp diễn ra?",
+      "context": "Paris nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có. Vào thế kỷ 10, Paris đã là một trong những thành phố chính của Pháp cùng các cung điện hoàng gia, các tu viện và nhà thờ. Từ thế kỷ 12, Paris trở thành một trong những trung tâm của châu Âu về giáo dục và nghệ thuật. Thế kỷ 14, Paris là thành phố quan trọng bậc nhất của Cơ Đốc giáo và trong các thế kỷ 16, 17, đây là nơi diễn ra Cách mạng Pháp cùng nhiều sự kiện lịch sử quan trọng của Pháp và châu Âu. Đến thế kỷ 19 và 20, thành phố trở thành một trong những trung tâm văn hóa của thế giới, thủ đô của nghệ thuật và giải trí.",
+      "y_true": 0,
+      "label": 0,
+      "class_name": "answerable",
+      "label_vi": "Có thể trả lời từ ngữ cảnh",
+      "decision_threshold": 0.37499999999999994,
+      "probability_answerable": 0.663480594729329,
+      "probability_unanswerable": 0.336519405270671
+    },
+    {
+      "source_row": 1,
+      "question": "Vị trí địa lý của Pháp có gì đặc biệt?",
+      "context": "Paris nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có. Vào thế kỷ 10, Paris đã là một trong những thành phố chính của Pháp cùng các cung điện hoàng gia, các tu viện và nhà thờ. Từ thế kỷ 12, Paris trở thành một trong những trung tâm của châu Âu về giáo dục và nghệ thuật. Thế kỷ 14, Paris là thành phố quan trọng bậc nhất của Cơ Đốc giáo và trong các thế kỷ 16, 17, đây là nơi diễn ra Cách mạng Pháp cùng nhiều sự kiện lịch sử quan trọng của Pháp và châu Âu. Đến thế kỷ 19 và 20, thành phố trở thành một trong những trung tâm văn hóa của thế giới, thủ đô của nghệ thuật và giải trí.",
+      "y_true": 1,
+      "label": 1,
+      "class_name": "unanswerable",
+      "label_vi": "Không đủ bằng chứng trả lời",
+      "decision_threshold": 0.37499999999999994,
+      "probability_answerable": 0.49583507375613967,
+      "probability_unanswerable": 0.5041649262438603
+    },
+    {
+      "source_row": 2,
+      "question": "Kinh tế xung quanh kinh đô ánh sáng mạnh về gì?",
+      "context": "Paris nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có. Vào thế kỷ 10, Paris đã là một trong những thành phố chính của Pháp cùng các cung điện hoàng gia, các tu viện và nhà thờ. Từ thế kỷ 12, Paris trở thành một trong những trung tâm của châu Âu về giáo dục và nghệ thuật. Thế kỷ 14, Paris là thành phố quan trọng bậc nhất của Cơ Đốc giáo và trong các thế kỷ 16, 17, đây là nơi diễn ra Cách mạng Pháp cùng nhiều sự kiện lịch sử quan trọng của Pháp và châu Âu. Đến thế kỷ 19 và 20, thành phố trở thành một trong những trung tâm văn hóa của thế giới, thủ đô của nghệ thuật và giải trí.",
+      "y_true": 0,
+      "label": 1,
+      "class_name": "unanswerable",
+      "label_vi": "Không đủ bằng chứng trả lời",
+      "decision_threshold": 0.37499999999999994,
+      "probability_answerable": 0.3360649576305259,
+      "probability_unanswerable": 0.6639350423694741
+    },
+    {
+      "source_row": 9,
+      "question": "Điều gì đã nói lên New York là thành phố lý tưởng để khách du lịch?",
+      "context": "Nổi tiếng với tên gọi Kinh đô ánh sáng, Paris là một trung tâm văn hóa lớn của thế giới và cũng là một trong những thành phố du lịch thu hút nhất. Sự nhộn nhịp, các công trình kiến trúc và không khí nghệ sĩ đã giúp Paris mỗi năm có đến 30 triệu khách nước ngoài. Thành phố còn được xem như kinh đô của thời trang cao cấp với nhiều khu phố xa xỉ cùng các trung tâm thương mại lớn. Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO... cộng với những hoạt động đa dạng về tài chính, kinh doanh, chính trị và du lịch đã khiến Paris trở thành một trong những trung tâm trung chuyển lớn nhất trên thế giới và được coi như một trong bốn \"thành phố toàn cầu\" cùng với New York, Luân Đôn và Tokyo.",
+      "y_true": 1,
+      "label": 1,
+      "class_name": "unanswerable",
+      "label_vi": "Không đủ bằng chứng trả lời",
+      "decision_threshold": 0.37499999999999994,
+      "probability_answerable": 0.6147810966325733,
+      "probability_unanswerable": 0.3852189033674267
+    }
+  ]
+}

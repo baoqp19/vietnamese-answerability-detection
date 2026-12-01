@@ -38,6 +38,9 @@ htmlcov/
 !/results/figures/tfidf_logreg_smoke/
 !/results/error_analysis/tfidf_logreg/
 !/results/error_analysis/tfidf_logreg_smoke/
+!/results/metrics/experiments/
+!/results/metrics/experiments_smoke/
+!/results/metrics/final_test/
 *.log
 
 # Bí mật và file tạm

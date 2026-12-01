@@ -1,0 +1,73 @@
+{
+  "generated_at_utc": "2026-12-01T14:18:42.062532+00:00",
+  "name": "relation_balanced_logreg",
+  "reference": "relation_logreg",
+  "changed_factor": "class_weight",
+  "config": {
+    "preprocessing": "normalized",
+    "max_features": 50000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "sublinear_tf": true,
+    "C": 1.0,
+    "class_weight": "balanced",
+    "solver": "liblinear",
+    "max_iter": 5000,
+    "tol": 0.0001,
+    "random_state": 42,
+    "estimator": "logreg",
+    "representation": "tfidf",
+    "analyzer": "word",
+    "input_fields": [
+      "question",
+      "context"
+    ],
+    "relational": true,
+    "alpha": 1.0
+  },
+  "threshold": 0.525,
+  "score_kind": "probability",
+  "feature_summary": {
+    "train": {
+      "shape": [
+        28454,
+        38507
+      ],
+      "format": "csr",
+      "dtype": "float64",
+      "nnz": 4098993,
+      "density": 0.0037410556149636122,
+      "csr_bytes": 49301736,
+      "estimated_dense_bytes": 8765425424,
+      "zero_rows": 0,
+      "all_finite": true,
+      "nonnegative": true
+    },
+    "validation": {
+      "shape": [
+        3814,
+        38507
+      ],
+      "format": "csr",
+      "dtype": "float64",
+      "nnz": 524703,
+      "density": 0.003572672224660656,
+      "csr_bytes": 6311696,
+      "estimated_dense_bytes": 1174925584,
+      "zero_rows": 0,
+      "all_finite": true,
+      "nonnegative": true
+    }
+  },
+  "feature_fit_transform_seconds": 30.708290599985048,
+  "classifier_fit_and_verification_seconds": 8.875363099999959,
+  "artifact": {
+    "path": "models/experiments/relation_balanced_logreg/pipeline.joblib",
+    "sha256": "b80013ab03e9e8f3d61700866b84909f6e91f1644cabe3161e44d4e3f4eafed4"
+  },
+  "reload_labels_and_scores_identical": true
+}

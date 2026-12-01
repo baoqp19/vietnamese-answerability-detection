@@ -1,0 +1,97 @@
+{
+  "name": "relation_logreg",
+  "threshold": 0.37499999999999994,
+  "score_kind": "probability",
+  "config": {
+    "preprocessing": "normalized",
+    "max_features": 50000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "sublinear_tf": true,
+    "C": 1.0,
+    "class_weight": null,
+    "solver": "liblinear",
+    "max_iter": 5000,
+    "tol": 0.0001,
+    "random_state": 42,
+    "estimator": "logreg",
+    "representation": "tfidf",
+    "analyzer": "word",
+    "input_fields": [
+      "question",
+      "context"
+    ],
+    "relational": true,
+    "alpha": 1.0
+  },
+  "validation_metrics": {
+    "n_samples": 3814,
+    "accuracy": 0.62139486103828,
+    "precision_class_1": 0.38616251005631536,
+    "recall_class_1": 0.4134366925064599,
+    "f1_class_1": 0.39933444259567386,
+    "macro_f1": 0.561458951772569,
+    "confusion_matrix": [
+      [
+        1890,
+        763
+      ],
+      [
+        681,
+        480
+      ]
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "tn": 1890,
+    "fp": 763,
+    "fn": 681,
+    "tp": 480,
+    "classification_report": {
+      "answerable": {
+        "precision": 0.73512252042007,
+        "recall": 0.712401055408971,
+        "f1-score": 0.723583460949464,
+        "support": 2653.0
+      },
+      "unanswerable": {
+        "precision": 0.38616251005631536,
+        "recall": 0.4134366925064599,
+        "f1-score": 0.39933444259567386,
+        "support": 1161.0
+      },
+      "accuracy": 0.62139486103828,
+      "macro avg": {
+        "precision": 0.5606425152381926,
+        "recall": 0.5629188739577154,
+        "f1-score": 0.561458951772569,
+        "support": 3814.0
+      },
+      "weighted avg": {
+        "precision": 0.628897409766604,
+        "recall": 0.62139486103828,
+        "f1-score": 0.6248804954778461,
+        "support": 3814.0
+      }
+    }
+  },
+  "selection_rule": "Macro-F1, then F1 class 1, then recall class 1, then name; exclude one-sided probes",
+  "validation_is_selection_data": true,
+  "independent_test_metrics_available": false,
+  "refit_on_train_plus_validation": false,
+  "full_data": true,
+  "artifact": {
+    "path": "models/experiments/relation_logreg/pipeline.joblib",
+    "sha256": "32e4f8ef58406904824e5512a9a104565ffa3d5bd169f5754e754cc37ebc2fec"
+  },
+  "published_artifact": {
+    "path": "models/selected/pipeline.joblib",
+    "sha256": "f406f55dc9cfb32def86d7d22ee23ef79507b19968fc775d7e5511a5b0cdea3a"
+  }
+}

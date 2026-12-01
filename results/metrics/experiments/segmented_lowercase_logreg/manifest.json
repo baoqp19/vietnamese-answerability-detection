@@ -1,0 +1,73 @@
+{
+  "generated_at_utc": "2026-12-01T14:22:50.757601+00:00",
+  "name": "segmented_lowercase_logreg",
+  "reference": "segmented_logreg",
+  "changed_factor": "lowercase",
+  "config": {
+    "preprocessing": "segmented_lowercase",
+    "max_features": 50000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "sublinear_tf": true,
+    "C": 1.0,
+    "class_weight": null,
+    "solver": "liblinear",
+    "max_iter": 5000,
+    "tol": 0.0001,
+    "random_state": 42,
+    "estimator": "logreg",
+    "representation": "tfidf",
+    "analyzer": "word",
+    "input_fields": [
+      "question",
+      "context"
+    ],
+    "relational": false,
+    "alpha": 1.0
+  },
+  "threshold": 0.37499999999999994,
+  "score_kind": "probability",
+  "feature_summary": {
+    "train": {
+      "shape": [
+        28454,
+        73776
+      ],
+      "format": "csr",
+      "dtype": "float64",
+      "nnz": 2876255,
+      "density": 0.0013701526486829857,
+      "csr_bytes": 34628880,
+      "estimated_dense_bytes": 16793778432,
+      "zero_rows": 0,
+      "all_finite": true,
+      "nonnegative": true
+    },
+    "validation": {
+      "shape": [
+        3814,
+        73776
+      ],
+      "format": "csr",
+      "dtype": "float64",
+      "nnz": 353393,
+      "density": 0.001255920499496371,
+      "csr_bytes": 4255976,
+      "estimated_dense_bytes": 2251053312,
+      "zero_rows": 0,
+      "all_finite": true,
+      "nonnegative": true
+    }
+  },
+  "feature_fit_transform_seconds": 87.26520150000579,
+  "classifier_fit_and_verification_seconds": 18.84198169998126,
+  "artifact": {
+    "path": "models/experiments/segmented_lowercase_logreg/pipeline.joblib",
+    "sha256": "2b3f1bb6fbb9ea676cf5b9e8e24c6c06ab531a9f4dd6751e7bf65080559eda76"
+  },
+  "reload_labels_and_scores_identical": true
+}

@@ -1,0 +1,698 @@
+{
+  "generated_at_utc": "2026-12-01T14:22:58.027784+00:00",
+  "python": "3.12.0",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "underthesea": "9.5.0",
+    "pyarrow": "26.0.1"
+  },
+  "protocol": {
+    "fit_split": "train",
+    "selection_split": "validation",
+    "test_used": false,
+    "seed": 42,
+    "threshold_tuning": true,
+    "score_warning": "Validation used for model/threshold selection, not an independent estimate."
+  },
+  "datasets": {
+    "train": {
+      "path": "data/processed/train.parquet",
+      "sha256": "87002dd2e7e56306957558e731175245029b19016f70b5ae1122714a3c1e929f",
+      "source_rows": 28454,
+      "used_rows": 28454,
+      "label_counts": {
+        "0": 19238,
+        "1": 9216
+      },
+      "selected_source_rows": null
+    },
+    "validation": {
+      "path": "data/processed/validation.parquet",
+      "sha256": "3b458fa5b86a04972c82ae5ef72d582b9bada1a6fb37529945583e7a36c2eb15",
+      "source_rows": 3814,
+      "used_rows": 3814,
+      "label_counts": {
+        "0": 2653,
+        "1": 1161
+      },
+      "selected_source_rows": null
+    }
+  },
+  "planned_experiments": [
+    {
+      "name": "baseline_logreg",
+      "reference": null,
+      "changed_factor": "reference",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "baseline_nb",
+      "reference": "baseline_logreg",
+      "changed_factor": "estimator",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "nb",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "baseline_svm",
+      "reference": "baseline_logreg",
+      "changed_factor": "estimator",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "svm",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "raw_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "preprocessing",
+      "config": {
+        "preprocessing": "raw",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "lowercase_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "preprocessing",
+      "config": {
+        "preprocessing": "lowercase",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "segmented_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "preprocessing",
+      "config": {
+        "preprocessing": "segmented",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "segmented_lowercase_logreg",
+      "reference": "segmented_logreg",
+      "changed_factor": "lowercase",
+      "config": {
+        "preprocessing": "segmented_lowercase",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "bow_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "representation",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "bow",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "bigram_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "ngram_range",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "char_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "analyzer_and_ngram_range",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          3,
+          5
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "char",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "relation_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "relational",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": true,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "question_only",
+      "reference": "baseline_logreg",
+      "changed_factor": "input_fields",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "context_only",
+      "reference": "baseline_logreg",
+      "changed_factor": "input_fields",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "balanced_logreg",
+      "reference": "baseline_logreg",
+      "changed_factor": "class_weight",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": "balanced",
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "logreg_c01",
+      "reference": "baseline_logreg",
+      "changed_factor": "C",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 0.1,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "logreg_c10",
+      "reference": "baseline_logreg",
+      "changed_factor": "C",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 10.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "nb_alpha01",
+      "reference": "baseline_nb",
+      "changed_factor": "alpha",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "nb",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 0.1
+      }
+    },
+    {
+      "name": "nb_alpha10",
+      "reference": "baseline_nb",
+      "changed_factor": "alpha",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "nb",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 10.0
+      }
+    },
+    {
+      "name": "svm_c01",
+      "reference": "baseline_svm",
+      "changed_factor": "C",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 0.1,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "svm",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "svm_c10",
+      "reference": "baseline_svm",
+      "changed_factor": "C",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 10.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "svm",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": false,
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "relation_balanced_logreg",
+      "reference": "relation_logreg",
+      "changed_factor": "class_weight",
+      "config": {
+        "preprocessing": "normalized",
+        "max_features": 50000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "C": 1.0,
+        "class_weight": "balanced",
+        "solver": "liblinear",
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "random_state": 42,
+        "estimator": "logreg",
+        "representation": "tfidf",
+        "analyzer": "word",
+        "input_fields": [
+          "question",
+          "context"
+        ],
+        "relational": true,
+        "alpha": 1.0
+      }
+    }
+  ],
+  "completed_experiments": 21,
+  "total_seconds": 563.6674705999903
+}

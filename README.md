@@ -82,3 +82,38 @@ Chi tiết thiết kế, cấu hình, kết quả và giới hạn:
 [04 — Đặc trưng](notebooks/04_Feature_Engineering.ipynb),
 [05 — Huấn luyện](notebooks/05_Model_Training.ipynb),
 [06 — Đánh giá](notebooks/06_Model_Evaluation.ipynb).
+
+## So sánh mô hình, thực nghiệm và demo
+
+Đã bổ sung Naive Bayes, Linear SVM, 21 cấu hình đối chứng và lựa chọn ngưỡng
+trên validation. Chi tiết phương pháp, kết quả và giới hạn:
+[EXPERIMENTS.md](docs/EXPERIMENTS.md).
+
+```powershell
+# Kiểm tra quy trình trên tập con, sau đó huấn luyện đầy đủ
+.\.venv\Scripts\python.exe -X utf8 -m scripts.run_experiments --smoke
+.\.venv\Scripts\python.exe -X utf8 -m scripts.run_experiments
+
+# Dự đoán test; chỉ tính metrics khi có gold hợp lệ
+.\.venv\Scripts\python.exe -X utf8 -m scripts.evaluate_test
+
+# API/CLI mặc định chọn models/selected/pipeline.joblib khi có
+.\.venv\Scripts\python.exe -X utf8 -m scripts.predict --question "Thủ đô Việt Nam là gì?" --context "Hà Nội là thủ đô của Việt Nam."
+
+# Giao diện Streamlit
+.\.venv\Scripts\python.exe -X utf8 -m streamlit run demo/app.py
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
+```
+
+Kết quả ở `results/metrics/experiments/`; mô hình chọn nằm trong
+`models/selected/`. Smoke không thay mô hình chính, baseline cũ giữ riêng.
+Đã chạy đủ 21 cấu hình: mô hình chọn là **TF-IDF + đặc trưng quan hệ +
+Logistic Regression**, ngưỡng 0,375; validation Macro-F1 **56,15%**, Recall
+lớp 1 **41,34%**, F1 lớp 1 **39,93%**, Accuracy **62,14%**.
+[Notebook 07](notebooks/07_Experiments.ipynb) kiểm chứng bảng so sánh và phân tích
+lỗi; [notebook 08](notebooks/08_Demo.ipynb) minh họa dự đoán và cách mở demo.
+
+Validation được dùng để chọn mô hình/ngưỡng nên chưa phải điểm độc lập.
+Test hiện thiếu gold đã xác minh; `evaluation_status.json` ghi rõ trạng thái,
+không báo điểm từ các nhãn False đồng loạt. Có thể cung cấp CSV gold theo
+hướng dẫn trong tài liệu thực nghiệm để đánh giá sau khi chốt mô hình.

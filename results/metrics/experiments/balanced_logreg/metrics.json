@@ -1,0 +1,108 @@
+{
+  "default": {
+    "n_samples": 3814,
+    "accuracy": 0.5272679601468275,
+    "precision_class_1": 0.3161512027491409,
+    "recall_class_1": 0.4754521963824289,
+    "f1_class_1": 0.3797729618163055,
+    "macro_f1": 0.49893117482893223,
+    "confusion_matrix": [
+      [
+        1459,
+        1194
+      ],
+      [
+        609,
+        552
+      ]
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "tn": 1459,
+    "fp": 1194,
+    "fn": 609,
+    "tp": 552,
+    "classification_report": {
+      "answerable": {
+        "precision": 0.7055125725338491,
+        "recall": 0.5499434602336977,
+        "f1-score": 0.618089387841559,
+        "support": 2653.0
+      },
+      "unanswerable": {
+        "precision": 0.3161512027491409,
+        "recall": 0.4754521963824289,
+        "f1-score": 0.3797729618163055,
+        "support": 1161.0
+      },
+      "accuracy": 0.5272679601468275,
+      "macro avg": {
+        "precision": 0.510831887641495,
+        "recall": 0.5126978283080633,
+        "f1-score": 0.49893117482893223,
+        "support": 3814.0
+      },
+      "weighted avg": {
+        "precision": 0.5869890931630977,
+        "recall": 0.5272679601468275,
+        "f1-score": 0.5455447180420521,
+        "support": 3814.0
+      }
+    }
+  },
+  "validation_tuned": {
+    "n_samples": 3814,
+    "accuracy": 0.596486628211851,
+    "precision_class_1": 0.3303411131059246,
+    "recall_class_1": 0.3169681309216193,
+    "f1_class_1": 0.32351648351648354,
+    "macro_f1": 0.5180070741886547,
+    "confusion_matrix": [
+      [
+        1907,
+        746
+      ],
+      [
+        793,
+        368
+      ]
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "tn": 1907,
+    "fp": 746,
+    "fn": 793,
+    "tp": 368,
+    "classification_report": {
+      "answerable": {
+        "precision": 0.7062962962962963,
+        "recall": 0.7188088955898982,
+        "f1-score": 0.7124976648608257,
+        "support": 2653.0
+      },
+      "unanswerable": {
+        "precision": 0.3303411131059246,
+        "recall": 0.3169681309216193,
+        "f1-score": 0.32351648351648354,
+        "support": 1161.0
+      },
+      "accuracy": 0.596486628211851,
+      "macro avg": {
+        "precision": 0.5183187047011104,
+        "recall": 0.5178885132557588,
+        "f1-score": 0.5180070741886547,
+        "support": 3814.0
+      },
+      "weighted avg": {
+        "precision": 0.5918537248007479,
+        "recall": 0.596486628211851,
+        "f1-score": 0.5940899166854766,
+        "support": 3814.0
+      }
+    }
+  }
+}

@@ -4,13 +4,12 @@ import argparse
 import json
 from pathlib import Path
 
-from src.config import BASELINE_MODEL_PATH
 from src.predict import load_pipeline, predict_answerability
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", type=Path, default=BASELINE_MODEL_PATH)
+    parser.add_argument("--model", type=Path, help="Mặc định dùng mô hình đã chọn, hoặc baseline nếu chưa có.")
     parser.add_argument("--question", required=True)
     parser.add_argument("--context", required=True)
     args = parser.parse_args()
