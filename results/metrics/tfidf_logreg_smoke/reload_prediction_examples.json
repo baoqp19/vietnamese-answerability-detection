@@ -1,0 +1,48 @@
+{
+  "examples": [
+    {
+      "source_row": 24,
+      "question": "Nguồn gốc tên gọi Mỹ bắt nguồn từ đâu?",
+      "context": "Một tên gọi thân mật khác của Paris là \"Paname\" từ đầu thế kỷ 20 khi những chiếc mũ panama phổ biến. Bắt đầu bởi các công nhân đào con kênh Panama, loại mũ này rất thịnh hành ở Mỹ và châu Âu. Rồi đến Paris, tất cả đàn ông đều đội một chiếc panama và nó thành một tên gọi cho thành phố. Cũ hơn nữa, Paris và một trong các ngoại ô là Pantin được gọi lóng là \"Pantruche\" theo tên công ty tổ chức lễ hội Carnaval của Paris: Compagnie Carnavalesque Parisienne \"les Fumantes de Pantruche\". \"Parigot\" cũng là một từ lóng để chỉ những người Paris, nhưng từ này ít nhiều mang tính châm chọc, chế giễu.",
+      "y_true": 1,
+      "label": 0,
+      "class_name": "answerable",
+      "label_vi": "Có thể trả lời từ ngữ cảnh",
+      "probability_answerable": 0.50227827191875,
+      "probability_unanswerable": 0.49772172808125
+    },
+    {
+      "source_row": 47,
+      "question": "Sự kiện nào đánh dấu sự hình thành của lưu vực sông Loire và sông Seine?",
+      "context": "Bồn Paris tạo nên một tập hợp các lớp trầm tích kế tiếp. Đây là một trong những nơi đầu tiên trở thành đối tượng của việc xây dựng bản đồ địa chất và cho phép tạo ra nhiều lý thuyết về địa chất, như cổ sinh vật học và giải phẫu so sánh của Georges Cuvier. Bồn Paris được tạo trong khoảng thời gian 41 ngàn năm. Đây là một bồn thềm lục địa trên những khối núi từ thời Đại cổ sinh như khối núi Vosges, khối núi Massif central, khối núi Armorica. Với sự tạo thành của dãy Alps, bồn Paris bị đóng lại, chỉ còn mở ra phía biển Manche và Đại Tây Dương. Nó báo trước cho sự hình thành lưu vực sông Loire và sông Seine. Cuối thế Oligocen, bồn Paris trở thành lục địa.",
+      "y_true": 0,
+      "label": 0,
+      "class_name": "answerable",
+      "label_vi": "Có thể trả lời từ ngữ cảnh",
+      "probability_answerable": 0.7377529064137716,
+      "probability_unanswerable": 0.2622470935862285
+    },
+    {
+      "source_row": 63,
+      "question": "Dựa theo bản đồ Paris, sông Sen có hình dạng gì?",
+      "context": "Dòng sông Seine chảy qua Paris theo hình một cánh cung: vào thành phố từ phía đông nam và ra khỏi thành phố phía tây bắc. Hơn 30 cây cầu của Paris bắc qua dòng sông này. Còn có hai dòng chảy khác qua Paris. Sông Bièvre phía nam, ngày nay ngầm hoàn toàn dưới đất. Kênh Saint-Martin hoàn thành 1825 dài 4,5 km, nối với bồn Villette và vào thành phố ở phía đông bắc. Kênh Saint-Martin chảy ngầm dưới đất cho tới phố Faubourg-du-Temple ở quảng trường Bastille rồi tiếp tục chảy lộ thiên và nối với sông Seine ở phía thượng lưu của đảo Île Saint-Louis. Một con kênh khác là Saint-Denis, cũng nối với bồn Villette theo hướng Saint-Denis, dài 4,5 km và hoàn thành vào năm 1821. Con kênh này gặp sông Seine ở phần hạ lưu và không đi qua Paris. Một dòng sông nữa là Marne, chảy gần Paris qua Seine-Saint-Denis, Val-de-Marne và gặp sông Seine ở phía đông nam thành phố.",
+      "y_true": 0,
+      "label": 0,
+      "class_name": "answerable",
+      "label_vi": "Có thể trả lời từ ngữ cảnh",
+      "probability_answerable": 0.6935320905841383,
+      "probability_unanswerable": 0.30646790941586166
+    },
+    {
+      "source_row": 104,
+      "question": "Ai đã nắm giữ Pháp trong chiến tranh Paris-Anh thế kỷ XIV?",
+      "context": "Năm 1337 nổ ra cuộc chiến tranh Trăm năm. Sự bất mãn của dân chúng đã nuôi tham vọng của quan thái thú Étienne Marcel gây nên chính biến lớn đầu tiên trong lịch sử Pháp vào năm 1358. Điều này khiến các vị vua không còn ở trong trung tâm thành mà tới Hôtel Saint-Pol, rồi Hôtel des Tournelles, nơi dễ dàng thoát khi có binh biến. Năm 1407 nổ ra cuộc nội chiến giữa hai phe Armagnacs và Bourguignons, tới 1420 mới kết thúc. Chiến tranh Trăm năm vẫn tiếp tục, Paris nằm trong phần lãnh thổ do người Anh kiểm soát. Năm 1429, Jeanne d'Arc thất bại trong việc đánh đổ người Anh và đồng minh là Bourguignons rồi bị thiêu sống năm 1431. Tới năm 1453, thời vua Charles VII, chiến tranh kết thúc. Nhưng Charles VII và con trai là Louis XI lại chuyển đến Val de Loire.",
+      "y_true": 1,
+      "label": 0,
+      "class_name": "answerable",
+      "label_vi": "Có thể trả lời từ ngữ cảnh",
+      "probability_answerable": 0.6470593865678158,
+      "probability_unanswerable": 0.35294061343218414
+    }
+  ]
+}

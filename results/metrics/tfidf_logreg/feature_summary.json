@@ -1,0 +1,39 @@
+{
+  "vocabulary_size": 19248,
+  "fit_pairs": 28454,
+  "fit_documents": 56908,
+  "block_order": [
+    "question",
+    "context"
+  ],
+  "train": {
+    "shape": [
+      28454,
+      38496
+    ],
+    "format": "csr",
+    "dtype": "float64",
+    "nnz": 3786137,
+    "density": 0.003456506611040871,
+    "csr_bytes": 45547464,
+    "estimated_dense_bytes": 8762921472,
+    "zero_rows": 0,
+    "all_finite": true,
+    "nonnegative": true
+  },
+  "validation": {
+    "shape": [
+      3814,
+      38496
+    ],
+    "format": "csr",
+    "dtype": "float64",
+    "nnz": 482756,
+    "density": 0.0032879967970303224,
+    "csr_bytes": 5808332,
+    "estimated_dense_bytes": 1174589952,
+    "zero_rows": 0,
+    "all_finite": true,
+    "nonnegative": true
+  }
+}

@@ -30,6 +30,14 @@ htmlcov/
 !/results/metrics/.gitkeep
 /results/error_analysis/*
 !/results/error_analysis/.gitkeep
+
+# Báo cáo baseline được giữ để tái lập; mô hình joblib vẫn chỉ lưu cục bộ.
+!/results/metrics/tfidf_logreg/
+!/results/metrics/tfidf_logreg_smoke/
+!/results/figures/tfidf_logreg/
+!/results/figures/tfidf_logreg_smoke/
+!/results/error_analysis/tfidf_logreg/
+!/results/error_analysis/tfidf_logreg_smoke/
 *.log
 
 # Bí mật và file tạm

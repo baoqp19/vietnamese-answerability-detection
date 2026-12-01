@@ -53,3 +53,24 @@ def load_datasets(
     if not selected:
         raise ValueError("Cấu hình đường dẫn dữ liệu đang rỗng.")
     return {split: load_split(path) for split, path in selected.items()}
+
+
+def validate_binary_labels(values, name: str = "labels") -> np.ndarray:
+    """Nhãn 1 chiều, không thiếu, chỉ boolean/số 0/1; không ép chuỗi thành nhãn."""
+    array = np.asarray(values)
+    if array.ndim != 1 or not len(array):
+        raise ValueError(f"{name} phải là vector một chiều không rỗng.")
+    if not all(isinstance(value, (Real, np.bool_)) and value in (0, 1) for value in array):
+        raise ValueError(f"{name} chỉ chấp nhận boolean hoặc số 0/1, không có nhãn thiếu.")
+    return array.astype(np.int64)
+
+
+def extract_labels(frame: pd.DataFrame) -> np.ndarray:
+    """Lấy nhãn chuẩn và đối chiếu label với is_impossible nếu có cả hai."""
+    validate_frame(frame)
+    labels = validate_binary_labels(frame[TARGET_COLUMN], TARGET_COLUMN)
+    if "label" in frame:
+        recorded = validate_binary_labels(frame["label"], "label")
+        if not np.array_equal(labels, recorded):
+            raise ValueError("Cột label không khớp is_impossible.")
+    return labels

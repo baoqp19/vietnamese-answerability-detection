@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-11-15T14:24:41.792577+00:00",
+  "run_name": "tfidf_logreg",
+  "python": "3.12.0",
+  "packages": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "preprocessing": "normalized",
+    "max_features": 50000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "sublinear_tf": true,
+    "C": 1.0,
+    "class_weight": null,
+    "solver": "liblinear",
+    "max_iter": 1000,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "preprocessing_config": {
+    "unicode_nfc": true,
+    "normalize_whitespace": true,
+    "lowercase": false,
+    "word_segmentation": false
+  },
+  "protocol": {
+    "fit_split": "train",
+    "evaluation_split": "validation",
+    "test_used": false,
+    "threshold": 0.5,
+    "threshold_tuned": false,
+    "hyperparameter_search": false,
+    "sampling": "all rows or stratified subset within each original split; original order retained",
+    "tfidf_documents": "train questions followed by train contexts; repeated contexts retained",
+    "token_pattern": "(?u)\\b\\w+\\b",
+    "vectorizer_lowercase": false,
+    "scaler": "none; L2-normalized TF-IDF per block",
+    "classifier_regularization": "L2",
+    "label_mapping": {
+      "0": "answerable",
+      "1": "unanswerable"
+    }
+  },
+  "datasets": {
+    "train": {
+      "source_file": "data/processed/train.parquet",
+      "sha256": "87002dd2e7e56306957558e731175245029b19016f70b5ae1122714a3c1e929f",
+      "source_rows": 28454,
+      "used_rows": 28454,
+      "label_counts": {
+        "0": 19238,
+        "1": 9216
+      },
+      "selected_source_rows": null
+    },
+    "validation": {
+      "source_file": "data/processed/validation.parquet",
+      "sha256": "3b458fa5b86a04972c82ae5ef72d582b9bada1a6fb37529945583e7a36c2eb15",
+      "source_rows": 3814,
+      "used_rows": 3814,
+      "label_counts": {
+        "0": 2653,
+        "1": 1161
+      },
+      "selected_source_rows": null
+    }
+  },
+  "verification": {
+    "idf_and_vocabulary_unchanged_after_validation": true,
+    "reload_labels_identical_on_all_validation": true,
+    "reload_probabilities_identical_on_all_validation": true,
+    "single_pair_api_matches_batch": true
+  },
+  "classifier_n_iter": [
+    10
+  ],
+  "fit_seconds": 12.573459299979731,
+  "evaluation_and_feature_audit_seconds": 7.494589300011285,
+  "total_seconds": 23.618663799978094,
+  "artifact": {
+    "path": "models/tfidf_logreg/pipeline.joblib",
+    "sha256": "37a4b4540360dedf93fdb0ed9dedb2df93d7ca907aad2bb0e9cb034ca13bac1e"
+  }
+}

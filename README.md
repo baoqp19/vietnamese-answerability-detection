@@ -48,3 +48,37 @@ manifest. Văn bản gốc, thứ tự hàng và nhãn được giữ nguyên; h
 lệnh chỉ chạy `normalized` (NFC/khoảng trắng, giữ chữ hoa, không tách từ).
 
 Nhãn test hiện tại vẫn cần xác minh; tiền xử lý không xác nhận lại nhãn.
+
+## Baseline TF-IDF + Logistic Regression
+
+Đã có luồng `processed → tiền xử lý → TF-IDF sparse → train → validation →
+joblib → tải lại → dự đoán`. Chỉ fit trên train, không đọc tập test.
+
+```powershell
+# 1. Smoke test trên các tập con stratified của hai split gốc
+.\.venv\Scripts\python.exe -m scripts.run_baseline --run-name tfidf_logreg_smoke --train-limit 1000 --validation-limit 300
+
+# 2. Huấn luyện đầy đủ 28.454 train, đánh giá 3.814 validation
+.\.venv\Scripts\python.exe -m scripts.run_baseline
+
+# 3. Dự đoán bằng pipeline đã lưu, không huấn luyện lại
+.\.venv\Scripts\python.exe -m scripts.predict --question "Thủ đô Việt Nam là gì?" --context "Hà Nội là thủ đô của Việt Nam."
+
+# 4. Kiểm thử
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Pipeline: `models/tfidf_logreg/pipeline.joblib`. Báo cáo:
+`results/metrics/tfidf_logreg/`; lỗi FP/FN:
+`results/error_analysis/tfidf_logreg/`. Model được giữ cục bộ và có thể tạo lại
+bằng lệnh train; mã nguồn và báo cáo baseline được quản lý trong Git.
+
+Validation hiện tại: Accuracy **68,30%**, Macro-F1 **44,85%**, Recall lớp 1
+**5,08%**. Baseline đang bỏ sót nhiều câu hỏi thiếu bằng chứng; chưa phù hợp để
+sử dụng như một bộ kiểm tra đáng tin cậy. Đây là mốc tham chiếu cho thực nghiệm sau.
+
+Chi tiết thiết kế, cấu hình, kết quả và giới hạn:
+[BASELINE.md](docs/BASELINE.md). Notebook đã thực thi:
+[04 — Đặc trưng](notebooks/04_Feature_Engineering.ipynb),
+[05 — Huấn luyện](notebooks/05_Model_Training.ipynb),
+[06 — Đánh giá](notebooks/06_Model_Evaluation.ipynb).
