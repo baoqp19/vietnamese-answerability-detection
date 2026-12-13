@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+
 from src.config import DATASET_PATHS, TARGET_COLUMN, TEXT_COLUMNS
 
 REQUIRED_COLUMNS = (*TEXT_COLUMNS, TARGET_COLUMN)
@@ -38,6 +39,7 @@ def validate_frame(frame: pd.DataFrame, source: str = "dataset", require_labels:
             f"{source}: {TARGET_COLUMN} chỉ chấp nhận boolean hoặc số 0/1; "
             f"có {int((~valid).sum())} giá trị không hợp lệ."
         )
+
 
 
 def load_split(path: str | Path, require_labels: bool = True) -> pd.DataFrame:

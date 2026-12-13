@@ -28,12 +28,14 @@ def validate_model_inputs(frame: pd.DataFrame) -> None:
             raise ValueError(f"Cột {column} chứa văn bản rỗng.")
 
 
+
 class PairTfidfVectorizer(TransformerMixin, BaseEstimator):
     """Fit trên 2N văn bản train, trả CSR [TFIDF(question), TFIDF(context)].
 
     Chỉ đọc hai cột TEXT_COLUMNS; metadata/nhãn không đi vào từ vựng.
     Lowercase do bước tiền xử lý quyết định, không lặp trong vectorizer.
     """
+
 
     def __init__(
         self, max_features=50_000, min_df=2, max_df=1.0,

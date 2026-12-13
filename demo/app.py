@@ -24,6 +24,7 @@ def main():
     st.title("Câu hỏi này có thể trả lời?")
     st.write("Nhập câu hỏi và đoạn văn để mô hình phân loại khả năng trả lời từ ngữ cảnh.")
     st.caption("Ứng dụng phân loại bằng chứng, không sinh câu trả lời. Dự đoán có thể sai.")
+    st.page_link("pages/1_Dataset.py", label="Xem toàn bộ dataset", icon="📚")
     options = {"Mô hình hiện tại": SELECTED_MODEL_PATH,
                "Baseline · Logistic Regression": BASELINE_MODEL_PATH,
                "Baseline · Naive Bayes": MODELS_DIR / "experiments" / "baseline_nb" / "pipeline.joblib",
@@ -75,23 +76,13 @@ def main():
                     st.warning("Mô hình dự đoán: " + result["label_vi"])
                 else:
                     st.success("Mô hình dự đoán: " + result["label_vi"])
-                if "probability_unanswerable" in result:
-                    probability = result["probability_unanswerable"]
-                    displayed_probability = (">99.9%" if probability > .999 else
-                                             "<0.1%" if probability < .001 else f"{probability:.1%}")
-                    st.metric("Xác suất mô hình gán cho lớp thiếu bằng chứng",
-                              displayed_probability)
-                    st.caption("Xác suất chưa được kiểm định calibration; nhãn dùng ngưỡng đã lưu trong mô hình.")
-                elif "decision_score" in result:
-                    st.metric("Điểm quyết định cho lớp thiếu bằng chứng", f"{result['decision_score']:.3f}")
-                    st.caption("Đây là điểm SVM, không phải xác suất.")
-                if "decision_threshold" in result:
-                    st.caption(f"Ngưỡng quyết định: {result['decision_threshold']:.3f}")
-                elif "probability_unanswerable" in result:
-                    st.caption("Ngưỡng mặc định của baseline: 0.500")
             except (ValueError, TypeError, RuntimeError) as error:
                 st.error(f"Không thể dự đoán: {error}")
 
 
 if __name__ == "__main__":
-    main()
+    page = st.navigation([
+        st.Page(main, title="Dự đoán", icon="📖", default=True),
+        st.Page("pages/1_Dataset.py", title="Dataset", icon="📚", url_path="Dataset"),
+    ])
+    page.run()

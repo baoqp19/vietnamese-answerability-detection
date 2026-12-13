@@ -50,9 +50,10 @@ class DemoTests(unittest.TestCase):
         app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertIn("Có thể trả lời", app.success[0].value)
-        self.assertTrue(any("0.990" in element.value for element in app.caption))
+        self.assertFalse(app.metric)
+        self.assertFalse(any("Ngưỡng" in element.value for element in app.caption))
 
-    def test_svm_displays_margin_without_probability(self):
+    def test_svm_displays_classification_without_numeric_scores(self):
         frame = fixture()
         model = train_model(build_experiment_pipeline(ExperimentConfig(estimator="svm", min_df=1, max_iter=5000)), frame)
         joblib.dump(ThresholdClassifier.from_fitted(model, 0), self.selected)
@@ -61,8 +62,8 @@ class DemoTests(unittest.TestCase):
         app.text_area(key="context").set_value(frame.context.iloc[0])
         app.button[0].click().run()
         self.assertFalse(app.exception)
-        self.assertTrue(any("Điểm quyết định" in metric.label for metric in app.metric))
-        self.assertFalse(any("Xác suất" in metric.label for metric in app.metric))
+        self.assertTrue(app.success or app.warning)
+        self.assertFalse(app.metric)
 
     def test_mismatched_selection_report_does_not_display_validation_metric(self):
         model = train_model(build_experiment_pipeline(ExperimentConfig(min_df=1)), fixture())
