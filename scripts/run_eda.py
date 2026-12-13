@@ -24,7 +24,7 @@ def run_eda(paths: dict[str, Path], output_dir: Path) -> dict[str, pd.DataFrame]
     """Phân tích các split và lưu kết quả, không ghi vào dữ liệu gốc."""
     datasets = load_datasets(paths)
     tables = build_tables(datasets)
-    metrics_dir = output_dir / "metrics"
+    metrics_dir = output_dir / "metrics" / "eda"
     metrics_dir.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         if name != "text_lengths":
@@ -36,7 +36,7 @@ def run_eda(paths: dict[str, Path], output_dir: Path) -> dict[str, pd.DataFrame]
     pd.DataFrame(schema_rows).to_csv(
         metrics_dir / "parquet_schema.csv", index=False, encoding="utf-8-sig"
     )
-    figures = plot_eda(tables, output_dir / "figures")
+    figures = plot_eda(tables, output_dir / "figures" / "eda")
     manifest = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "python": platform.python_version(),

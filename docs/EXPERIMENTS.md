@@ -11,6 +11,7 @@ Chạy từ thư mục gốc với môi trường đã cài dependencies:
 .\.venv\Scripts\python.exe -X utf8 -m scripts.run_experiments --smoke
 .\.venv\Scripts\python.exe -X utf8 -m scripts.run_experiments
 .\.venv\Scripts\python.exe -X utf8 -m scripts.evaluate_test
+.\.venv\Scripts\python.exe -X utf8 -m scripts.analyze_results
 .\.venv\Scripts\python.exe -X utf8 -m scripts.predict --question "Thủ đô Việt Nam là gì?" --context "Hà Nội là thủ đô của Việt Nam."
 .\.venv\Scripts\python.exe -X utf8 -m streamlit run demo/app.py
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
@@ -20,6 +21,10 @@ Chạy từ thư mục gốc với môi trường đã cài dependencies:
 dùng Python 3.12; phiên bản thư viện thực tế được ghi trong manifest từng suite.
 `scripts/setup_env.ps1` tạo môi trường mới khi cần, dependencies nằm trong
 `requirements.txt` và `requirements-lock.txt`.
+
+CLI test mặc định tạo `results/metrics/final_test_runs/<UTC>/` mới mỗi lần;
+`results/metrics/final_test/` là báo cáo lịch sử. Nếu dùng `--output-dir`,
+thư mục đó phải rỗng. Xem [REPRODUCIBILITY.md](REPRODUCIBILITY.md) khi `.venv` hỏng.
 
 Smoke dùng 1.000 train/300 validation, lấy mẫu stratified trong từng split
 gốc, seed 42 và giữ thứ tự hàng. Smoke không thay artifact chính.
@@ -87,6 +92,12 @@ Grid ngưỡng xác suất: 0,05 đến 0,95, bước 0,025, kèm 0,5. Grid marg
 -1,5 đến 1,5, bước 0,05, kèm 0. Khi bằng điểm giữa ngưỡng, ưu tiên gần ngưỡng
 mặc định, rồi ngưỡng nhỏ hơn. Nhãn lớp 1 khi score >= ngưỡng đã lưu.
 Grid hữu hạn không bảo đảm ngưỡng tối ưu trên mọi giá trị có thể có.
+
+Tham số `sublinear_tf` và `max_df` được truyền vào cả TF-IDF văn bản và
+TF-IDF phục vụ cosine quan hệ. Khóa tái sử dụng đặc trưng chứa `sublinear_tf`,
+tránh dùng chung ma trận cho hai cấu hình khác nhau. Các cấu hình lịch sử
+đều dùng `sublinear_tf=True`, `max_df=1.0`; sửa này giữ nguyên cách suy luận
+của artifact đã lưu. Manifest của các lượt train mới có thêm hash mã nguồn.
 
 `ThresholdClassifier` lưu cả pipeline đã fit và ngưỡng. Hàm API, CLI, notebook
 và demo đều dùng cùng ngưỡng đó. Xác suất NB/Logistic Regression chưa được
@@ -189,6 +200,9 @@ Khi có nhãn đã xác minh, cung cấp CSV gồm `source_row` (từ 0), `quest
 CSV phải phủ đúng mọi hàng, không trùng vị trí, khớp nguyên văn Q/C và có cả
 hai lớp. Việc kiểm tra này chỉ bảo đảm căn chỉnh và định dạng; người cung cấp
 phải xác minh độ tin cậy của gold. Hash nguồn gold và mô hình được ghi lại.
+Test có thể thiếu cột nhãn hoặc có nhãn null; gold ngoài vẫn được kiểm tra
+và sử dụng. Train/validation tiếp tục bắt buộc có cột nhãn. Chuỗi đáp án
+rỗng/khoảng trắng không được xem là có chú thích khi audit.
 Không tự ghi đè một thư mục đánh giá test đã có kết quả: dùng thư mục mới
 để giữ dấu vết. Việc đọc test diễn ra sau chọn mô hình; không tune hoặc refit
 trong script đánh giá cuối cùng.
@@ -205,8 +219,15 @@ trong script đánh giá cuối cùng.
 Kiểm thử bao gồm sparse/nonnegative, scaler/IDF không fit trên validation,
 metadata không đi vào đặc trưng, ngưỡng sau serialize, ba thuật toán trên
 cùng split, nhãn test giả, CSV gold lệch hàng và giao diện Streamlit.
-Toàn bộ **83 kiểm thử đã đạt** trong lần xác minh cuối cùng. Script setup
-đã kiểm tra Python hiện có; server Streamlit phản hồi health HTTP 200.
+Ở mốc hoàn tất thực nghiệm ngày 01/12/2026, **83 kiểm thử đã đạt** và server
+Streamlit phản hồi health HTTP 200. Trạng thái xác minh sau sửa đổi được ghi
+riêng trong [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+Phân tích đối chứng và lỗi theo độ dài ngữ cảnh/dấu hiệu câu hỏi được tạo bằng
+`scripts.analyze_results`, lưu tại `results/metrics/analysis/`. Quy tắc nhóm
+là mô tả từ vựng, không phải nhãn nguyên nhân lỗi. Báo cáo diễn giải tại
+[REPORT.md](REPORT.md). Demo chỉ hiển thị điểm validation từ metadata cạnh
+artifact khi hash khớp mô hình thực sự đang dùng.
 
 Phần chưa thể nghiệm thu đầy đủ: điểm test độc lập của FR-08 và sản phẩm
 gold test. Cần nhãn test đã xác minh từ nguồn có thẩm quyền; mã đánh giá đã

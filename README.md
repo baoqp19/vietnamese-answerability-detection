@@ -9,6 +9,41 @@ Dataset: **UIT-ViQuAD 2.0**, gồm ba tập train, validation và test.
 - `0`: Có thể trả lời dựa trên ngữ cảnh.
 - `1`: Không đủ bằng chứng để trả lời.
 
+## Mô hình demo hiện tại — cập nhật 13/12/2026
+
+Đã công bố `evidence_logreg_v1`: TF-IDF + tương tác câu hỏi/ngữ cảnh + đặc
+trưng bằng chứng bị chặn, huấn luyện trên 28.454 mẫu gốc và 8.068 mẫu bổ sung
+(6.000 đoạn cắt có kiểm tra bằng chứng, 2.068 mẫu sự kiện kiểm soát).
+Không dùng ví dụ người dùng hoặc test để fit. Ngưỡng 0,375 được chọn trong
+phần holdout theo ngữ cảnh **bên trong train**.
+
+| Validation | Mô hình cũ | Mô hình hiện tại |
+|---|---:|---:|
+| Accuracy | 62,14% | 63,82% |
+| Macro-F1 | 56,15% | 59,03% |
+| Recall thiếu bằng chứng | 41,34% | 48,66% |
+| F1 thiếu bằng chứng | 39,93% | 45,02% |
+
+Bộ kiểm soát nhân tạo: 557/558 đúng; regression đã quan sát: 14/16 đúng,
+gồm cả ba ví dụ dân tộc của người dùng. Còn hai positive regression bị báo
+thiếu bằng chứng; không xem bộ nhân tạo là điểm test độc lập. 98 kiểm thử đạt.
+Chi tiết nhãn, giới hạn, điều kiện công bố và lệnh chạy:
+[EVIDENCE_IMPROVEMENT.md](docs/EVIDENCE_IMPROVEMENT.md).
+Kết quả tóm tắt được giữ tại
+[latest_summary.json](results/metrics/improved/latest_summary.json).
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m streamlit run demo/app.py
+# Tạo lượt cải tiến mới, chỉ từ train:
+.\.venv\Scripts\python.exe -X utf8 -m scripts.run_improved
+# Chỉ công bố lượt đã qua mọi điều kiện nghiệm thu:
+.\.venv\Scripts\python.exe -X utf8 -m scripts.run_improved --publish-run results/metrics/improved/<UTC>
+```
+
+Demo mặc định dùng **Mô hình hiện tại**; baseline chỉ là đối chứng riêng.
+Suite 21 cấu hình bên dưới là kết quả lịch sử. Chạy lại suite cũ không tự
+ghi đè model cải tiến; `--publish-legacy` dành cho chủ động khôi phục baseline.
+
 ## Cấu trúc thư mục
 
 ```text
@@ -23,6 +58,10 @@ docs/          Tài liệu
 ```
 
 Tài liệu yêu cầu dự án: [PRD](docs/PRD.md).
+
+Báo cáo tổng hợp, diễn giải đối chứng và giới hạn nghiệm thu:
+[REPORT.md](docs/REPORT.md). Hướng dẫn tái lập và khôi phục môi trường:
+[REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 Phân tích dữ liệu: [Báo cáo EDA](docs/EDA.md) và [notebook](notebooks/01_EDA.ipynb).
 
@@ -97,6 +136,9 @@ trên validation. Chi tiết phương pháp, kết quả và giới hạn:
 # Dự đoán test; chỉ tính metrics khi có gold hợp lệ
 .\.venv\Scripts\python.exe -X utf8 -m scripts.evaluate_test
 
+# Tạo bảng đối chứng và phân tích lỗi theo nhóm từ kết quả full đã lưu
+.\.venv\Scripts\python.exe -X utf8 -m scripts.analyze_results
+
 # API/CLI mặc định chọn models/selected/pipeline.joblib khi có
 .\.venv\Scripts\python.exe -X utf8 -m scripts.predict --question "Thủ đô Việt Nam là gì?" --context "Hà Nội là thủ đô của Việt Nam."
 
@@ -107,7 +149,12 @@ trên validation. Chi tiết phương pháp, kết quả và giới hạn:
 
 Kết quả ở `results/metrics/experiments/`; mô hình chọn nằm trong
 `models/selected/`. Smoke không thay mô hình chính, baseline cũ giữ riêng.
-Đã chạy đủ 21 cấu hình: mô hình chọn là **TF-IDF + đặc trưng quan hệ +
+
+CLI đánh giá test tạo thư mục mới tại `results/metrics/final_test_runs/<UTC>/`
+mỗi lần chạy; `final_test/` giữ báo cáo lịch sử. Có thể chỉ định một thư mục
+mới bằng `--output-dir`. Báo cáo EDA nằm trong `results/metrics/eda/` và
+`results/figures/eda/`; bảng phân tích bổ sung ở `results/metrics/analysis/`.
+Ở suite lịch sử đã chạy đủ 21 cấu hình, mô hình chọn là **TF-IDF + đặc trưng quan hệ +
 Logistic Regression**, ngưỡng 0,375; validation Macro-F1 **56,15%**, Recall
 lớp 1 **41,34%**, F1 lớp 1 **39,93%**, Accuracy **62,14%**.
 [Notebook 07](notebooks/07_Experiments.ipynb) kiểm chứng bảng so sánh và phân tích

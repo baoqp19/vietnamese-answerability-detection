@@ -44,6 +44,13 @@ def _display_path(path: Path) -> str:
         return str(path.resolve())
 
 
+def _source_metadata() -> dict:
+    """Hash mã thực thi để truy vết cả khi working tree chưa được commit."""
+    return {_display_path(path): _sha256(path)
+            for directory in (PROJECT_ROOT / "src", PROJECT_ROOT / "scripts")
+            for path in sorted(directory.glob("*.py"))}
+
+
 def _sample_split(frame: pd.DataFrame, limit: int | None, seed: int) -> pd.DataFrame:
     labels = extract_labels(frame)
     validate_model_inputs(frame)
@@ -212,6 +219,7 @@ def run_baseline(
         packages.update({package: version(package) for package in ("underthesea", "underthesea_core")})
     manifest = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(), "run_name": run_name,
+        "source_code": _source_metadata(),
         "python": platform.python_version(), "packages": packages,
         "config": asdict(config), "preprocessing_config": asdict(PREPROCESSING_PRESETS[config.preprocessing]),
         "protocol": {

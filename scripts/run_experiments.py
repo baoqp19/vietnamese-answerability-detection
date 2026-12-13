@@ -1,6 +1,7 @@
 """So sánh ba thuật toán, ablation, chọn ngưỡng và lưu mô hình trên validation."""
 
 import argparse
+import json
 from dataclasses import asdict
 from datetime import datetime, timezone
 from importlib.metadata import version
@@ -16,7 +17,7 @@ import pandas as pd
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.pipeline import Pipeline
 
-from scripts.run_baseline import _display_path, _sample_split, _sha256, _write_json
+from scripts.run_baseline import _display_path, _sample_split, _sha256, _source_metadata, _write_json
 from src.config import MODELS_DIR, PROCESSED_PATHS, RESULTS_DIR, SELECTED_MODEL_PATH, TEXT_COLUMNS
 from src.data import extract_labels, load_datasets
 from src.evaluate import evaluate_predictions
@@ -64,7 +65,7 @@ def export_evaluation(frame, predictions, scores, score_kind, directory, prefix=
 
 def run_experiments(paths=None, output_dir=RESULTS_DIR / "metrics" / "experiments",
                     model_dir=MODELS_DIR / "experiments", train_limit=None, validation_limit=None,
-                    plan=None, publish_selected=True):
+                    plan=None, publish_selected=True, replace_improved=False):
     """Không đọc test. Các giới hạn chỉ phục vụ smoke và không công bố mô hình chính."""
     started = perf_counter()
     paths = {split: Path(path).resolve() for split, path in (
@@ -182,11 +183,19 @@ def run_experiments(paths=None, output_dir=RESULTS_DIR / "metrics" / "experiment
         "artifact": manifests[winner["name"]]["artifact"],
     }
     if publish_selected and is_full:
-        SELECTED_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(selected, SELECTED_MODEL_PATH, compress=3)
-        selection["published_artifact"] = {"path": _display_path(SELECTED_MODEL_PATH),
-                                           "sha256": _sha256(SELECTED_MODEL_PATH)}
-        _write_json(SELECTED_MODEL_PATH.parent / "selection.json", selection)
+        current_metadata = SELECTED_MODEL_PATH.parent / "selection.json"
+        protected = (current_metadata.is_file()
+                     and json.loads(current_metadata.read_text(encoding="utf-8")).get("training_scheme")
+                     == "evidence_augmentation_v1")
+        if protected and not replace_improved:
+            selection["publication_skipped_reason"] = "Improved model retained; legacy suite is comparison only."
+            print(selection["publication_skipped_reason"], flush=True)
+        else:
+            SELECTED_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+            joblib.dump(selected, SELECTED_MODEL_PATH, compress=3)
+            selection["published_artifact"] = {"path": _display_path(SELECTED_MODEL_PATH),
+                                               "sha256": _sha256(SELECTED_MODEL_PATH)}
+            _write_json(current_metadata, selection)
     _write_json(output_dir / "selection.json", selection)
     comparison.to_csv(output_dir / "comparison.csv", index=False)
     for split, path in paths.items():
@@ -194,6 +203,7 @@ def run_experiments(paths=None, output_dir=RESULTS_DIR / "metrics" / "experiment
             raise RuntimeError("Dữ liệu nguồn đã thay đổi trong lúc thực nghiệm.")
     suite_manifest = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
+        "source_code": _source_metadata(),
         "packages": {p: version(p) for p in ("numpy", "pandas", "scipy", "scikit-learn", "joblib", "underthesea", "pyarrow")},
         "protocol": {"fit_split": "train", "selection_split": "validation", "test_used": False,
                      "seed": 42, "threshold_tuning": True,
@@ -214,12 +224,13 @@ def run_experiments(paths=None, output_dir=RESULTS_DIR / "metrics" / "experiment
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true", help="1000 train/300 validation; không đổi mô hình chính.")
+    parser.add_argument("--publish-legacy", action="store_true", help="Chủ động thay mô hình cải tiến bằng mô hình suite cũ.")
     args = parser.parse_args()
-    options = {}
+    options = {"replace_improved": args.publish_legacy}
     if args.smoke:
-        options = dict(train_limit=1000, validation_limit=300,
+        options.update(dict(train_limit=1000, validation_limit=300,
                        output_dir=RESULTS_DIR / "metrics" / "experiments_smoke",
-                       model_dir=MODELS_DIR / "experiments_smoke", publish_selected=False)
+                       model_dir=MODELS_DIR / "experiments_smoke", publish_selected=False))
     try:
         run_experiments(**options)
     except (OSError, ValueError, TypeError, RuntimeError, ConvergenceWarning) as error:

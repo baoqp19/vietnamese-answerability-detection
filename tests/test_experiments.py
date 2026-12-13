@@ -13,11 +13,11 @@ import pandas as pd
 from scipy import sparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from scripts.evaluate_test import evaluate_test
+from scripts.evaluate_test import evaluate_test, main as evaluate_test_main
 from scripts.run_experiments import run_experiments
 from src.config import ExperimentConfig
 from src.experiment_features import PairTextVectorizer, RelationFeatures, build_experiment_features
-from src.experiments import experiment_plan, select_threshold
+from src.experiments import experiment_plan, feature_key, select_threshold
 from src.predict import load_pipeline, predict_answerability
 from src.test_labels import audit_test_labels, load_verified_labels
 from src.train import ThresholdClassifier, build_experiment_pipeline, class_one_scores, train_model
@@ -35,6 +35,18 @@ def fixture():
 
 
 class ExperimentFeatureTests(unittest.TestCase):
+    def test_sublinear_tf_changes_features_and_cache_key(self):
+        frame = pd.DataFrame({"question": ["a a a b", "a b"], "context": ["a b b", "b b a"]})
+        linear = ExperimentConfig(min_df=1, sublinear_tf=False, relational=True)
+        logarithmic = replace(linear, sublinear_tf=True)
+        a, b = build_experiment_features(linear), build_experiment_features(logarithmic)
+        self.assertNotEqual(feature_key(linear), feature_key(logarithmic))
+        self.assertGreater((a.fit_transform(frame) != b.fit_transform(frame)).nnz, 0)
+        union = a.named_steps["vectorizer"]
+        self.assertFalse(union.transformer_list[0][1].vectorizer_.sublinear_tf)
+        stats = union.transformer_list[1][1].named_steps["stats"]
+        self.assertFalse(stats.vectorizer_.sublinear_tf)
+
     def test_bow_char_and_one_sided_probes_remain_sparse_and_exclude_metadata(self):
         frame = fixture()
         for config in (ExperimentConfig(representation="bow", min_df=1),
@@ -122,6 +134,53 @@ class ThresholdTests(unittest.TestCase):
 
 
 class GoldLabelTests(unittest.TestCase):
+    def test_cli_repeated_runs_use_separate_directories(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data").mkdir()
+            (root / "models").mkdir()
+            model = root / "models" / "pipeline.joblib"
+            joblib.dump(train_model(build_experiment_pipeline(ExperimentConfig(min_df=1)), fixture()), model)
+            test = fixture()
+            test["answers"], test["is_impossible"] = None, 0
+            path = root / "data" / "test.parquet"
+            test.to_parquet(path, index=False)
+            with patch("scripts.evaluate_test.RESULTS_DIR", root / "results"), \
+                 patch("sys.argv", ["evaluate_test", "--model", str(model), "--test", str(path)]):
+                evaluate_test_main()
+                evaluate_test_main()
+            outputs = list((root / "results" / "metrics" / "final_test_runs").glob("*/evaluation_status.json"))
+            self.assertEqual(len(outputs), 2)
+
+    def test_missing_recorded_labels_still_allow_external_gold_and_unlabeled_predictions(self):
+        frame = fixture()
+        gold = frame[["question", "context", "is_impossible"]].copy()
+        gold.insert(0, "source_row", range(len(gold)))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data").mkdir()
+            (root / "models").mkdir()
+            model = root / "models" / "pipeline.joblib"
+            joblib.dump(train_model(build_experiment_pipeline(ExperimentConfig(min_df=1)), frame), model)
+            gold_path = root / "gold.csv"
+            gold.to_csv(gold_path, index=False)
+            for case in ("absent", "null", "partial"):
+                test = frame.copy()
+                if case == "absent":
+                    test = test.drop(columns="is_impossible")
+                else:
+                    test["is_impossible"] = pd.array(test.is_impossible, dtype="Int64")
+                    test.loc[:7 if case == "null" else 0, "is_impossible"] = pd.NA
+                path = root / "data" / f"{case}.parquet"
+                test.to_parquet(path, index=False)
+                with self.subTest(case=case):
+                    audit = audit_test_labels(test)
+                    self.assertFalse(audit["usable_for_final_evaluation"])
+                    unlabeled = evaluate_test(model, path, root / f"{case}_unlabeled")
+                    self.assertIsNone(unlabeled["test_metrics"])
+                    verified = evaluate_test(model, path, root / f"{case}_gold", gold_path, "synthetic fixture")
+                    self.assertEqual(verified["test_metrics"]["n_samples"], len(frame))
+
     def test_placeholder_test_labels_cannot_produce_metrics(self):
         test = fixture()
         test["is_impossible"] = 0

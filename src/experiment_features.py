@@ -20,7 +20,8 @@ class PairTextVectorizer(TransformerMixin, BaseEstimator):
     """Một từ vựng train dùng chung; có thể chỉ dùng một phía để đo thiên lệch."""
 
     def __init__(self, representation="tfidf", analyzer="word", ngram_range=(1, 1),
-                 max_features=50000, min_df=2, max_df=1.0, input_fields=("question", "context")):
+                 max_features=50000, min_df=2, max_df=1.0, input_fields=("question", "context"),
+                 sublinear_tf=True):
         self.representation = representation
         self.analyzer = analyzer
         self.ngram_range = ngram_range
@@ -28,6 +29,7 @@ class PairTextVectorizer(TransformerMixin, BaseEstimator):
         self.min_df = min_df
         self.max_df = max_df
         self.input_fields = input_fields
+        self.sublinear_tf = sublinear_tf
 
     def fit(self, X, y=None):
         validate_model_inputs(X)
@@ -37,7 +39,7 @@ class PairTextVectorizer(TransformerMixin, BaseEstimator):
         if self.analyzer == "word":
             options["token_pattern"] = r"(?u)\b\w+\b"
         if self.representation == "tfidf":
-            self.vectorizer_ = TfidfVectorizer(sublinear_tf=True, **options)
+            self.vectorizer_ = TfidfVectorizer(sublinear_tf=self.sublinear_tf, **options)
         elif self.representation == "bow":
             self.vectorizer_ = CountVectorizer(**options)
         else:
@@ -70,15 +72,17 @@ class RelationFeatures(TransformerMixin, BaseEstimator):
              "log_context_tokens", "length_ratio", "question_coverage", "context_coverage",
              "jaccard", "missing_question_fraction", "pair_cosine", "max_sentence_cosine")
 
-    def __init__(self, max_features=50000, min_df=2):
+    def __init__(self, max_features=50000, min_df=2, max_df=1.0, sublinear_tf=True):
         self.max_features = max_features
         self.min_df = min_df
+        self.max_df = max_df
+        self.sublinear_tf = sublinear_tf
 
     def fit(self, X, y=None):
         validate_model_inputs(X)
         self.vectorizer_ = TfidfVectorizer(
-            lowercase=False, token_pattern=r"(?u)\b\w+\b", sublinear_tf=True,
-            max_features=self.max_features, min_df=self.min_df)
+            lowercase=False, token_pattern=r"(?u)\b\w+\b", sublinear_tf=self.sublinear_tf,
+            max_features=self.max_features, min_df=self.min_df, max_df=self.max_df)
         self.vectorizer_.fit(chain(X.question, X.context))
         return self
 
@@ -125,12 +129,14 @@ def build_experiment_features(config: ExperimentConfig) -> Pipeline:
     text = PairTextVectorizer(
         representation=config.representation, analyzer=config.analyzer,
         ngram_range=config.ngram_range, max_features=config.max_features,
-        min_df=config.min_df, max_df=config.max_df, input_fields=config.input_fields)
+        min_df=config.min_df, max_df=config.max_df, input_fields=config.input_fields,
+        sublinear_tf=config.sublinear_tf)
     if config.relational:
         # MaxAbsScaler chỉ fit trên train, giữ sparse và không âm cho NB.
         features = FeatureUnion([
             ("text", text),
-            ("relation", Pipeline([("stats", RelationFeatures(config.max_features, config.min_df)),
+            ("relation", Pipeline([("stats", RelationFeatures(config.max_features, config.min_df,
+                                                              config.max_df, config.sublinear_tf)),
                                     ("scale", MaxAbsScaler())])),
         ])
     else:

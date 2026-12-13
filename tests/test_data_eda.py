@@ -125,6 +125,16 @@ class EdaTests(unittest.TestCase):
         self.assertTrue(audit["requires_annotation_review"])
         self.assertEqual(audit["label0_without_answer_text"], 2)
 
+    def test_blank_or_malformed_answer_text_is_not_annotation_evidence(self):
+        for text in ([""], ["  "], [None], None, "answer"):
+            frame = self.frame.iloc[:2].copy()
+            frame["is_impossible"] = [0, 1]
+            frame["answers"] = [{"text": text}, {"text": []}]
+            with self.subTest(text=text):
+                audit = annotation_audit(frame, "test")
+                self.assertTrue(audit["requires_annotation_review"])
+                self.assertEqual(audit["answers_with_text"], 0)
+
     def test_all_missing_text_is_supported(self):
         frame = self.frame.iloc[:1].copy()
         frame[["question", "context"]] = None

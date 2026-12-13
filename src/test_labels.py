@@ -3,16 +3,19 @@
 import numpy as np
 import pandas as pd
 
-from src.data import extract_labels, validate_binary_labels
+from src.config import TARGET_COLUMN
+from src.data import extract_labels, validate_binary_labels, validate_frame
 from src.eda import annotation_audit
 
 
 def audit_test_labels(frame):
+    validate_frame(frame, source="test", require_labels=False)
     audit = annotation_audit(frame, "test")
-    labels = extract_labels(frame)
+    labels = frame.get(TARGET_COLUMN, pd.Series(pd.NA, index=frame.index, dtype="Int64"))
     audit["label_counts"] = {str(v): int((labels == v).sum()) for v in (0, 1)}
-    audit["usable_for_final_evaluation"] = bool(np.unique(labels).size == 2 and
-                                               not audit["requires_annotation_review"])
+    audit["usable_for_final_evaluation"] = not audit["requires_annotation_review"]
+    if audit["usable_for_final_evaluation"]:
+        extract_labels(frame)  # Vẫn từ chối cột label mâu thuẫn khi dùng nhãn trong file.
     audit["status"] = "verified_from_annotations" if audit["usable_for_final_evaluation"] else "awaiting_verified_labels"
     return audit
 

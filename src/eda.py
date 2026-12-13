@@ -153,29 +153,36 @@ def sample_examples(frame: pd.DataFrame, per_label: int = 2) -> pd.DataFrame:
 
 def annotation_audit(frame: pd.DataFrame, split: str) -> dict[str, int | str | bool]:
     """Đối chiếu nhãn ghi trong file với mức độ hiện diện của chú thích đáp án."""
+    labels = frame.get(TARGET_COLUMN, pd.Series(pd.NA, index=frame.index, dtype="Int64"))
     result = {
         "split": split,
-        "observed_label_classes": int(frame[TARGET_COLUMN].nunique()),
+        "observed_label_classes": int(labels.nunique()),
+        "missing_labels": int(labels.isna().sum()),
     }
     for column in ("answers", "plausible_answers"):
         if column not in frame:
             result[f"{column}_missing"] = len(frame)
             continue
         values = frame[column]
-        counts = values.map(
-            lambda value: len(value.get("text", [])) if isinstance(value, dict) else 0
-        )
+        def count_text(value):
+            texts = value.get("text") if isinstance(value, dict) else None
+            if not isinstance(texts, (list, tuple, np.ndarray)):
+                return 0
+            return sum(isinstance(text, str) and bool(text.strip()) for text in texts)
+
+        counts = values.map(count_text)
         result[f"{column}_missing"] = int(values.isna().sum())
         result[f"{column}_with_text"] = int(counts.gt(0).sum())
         if column == "answers":
             result["label0_without_answer_text"] = int(
-                (frame[TARGET_COLUMN].eq(0) & counts.eq(0)).sum()
+                (labels.eq(0) & counts.eq(0)).sum()
             )
             result["label1_with_answer_text"] = int(
-                (frame[TARGET_COLUMN].eq(1) & counts.gt(0)).sum()
+                (labels.eq(1) & counts.gt(0)).sum()
             )
     result["requires_annotation_review"] = bool(
         result["observed_label_classes"] < 2
+        or result["missing_labels"] > 0
         or result.get("label0_without_answer_text", 0) > 0
         or result.get("label1_with_answer_text", 0) > 0
         or "answers" not in frame

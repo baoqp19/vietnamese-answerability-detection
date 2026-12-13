@@ -25,7 +25,7 @@ def evaluate_test(model_path=SELECTED_MODEL_PATH, test_path=PROCESSED_PATHS["tes
         raise FileExistsError("Thư mục đánh giá đã có kết quả; chọn --output-dir mới để giữ dấu vết đánh giá trước.")
     model_hash, data_hash = _sha256(model_path), _sha256(test_path)
     pipeline = load_pipeline(model_path)
-    test = load_split(test_path).reset_index(drop=True)
+    test = load_split(test_path, require_labels=False).reset_index(drop=True)
     audit = audit_test_labels(test)
     labels = None
     if labels_path is not None:
@@ -72,12 +72,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, default=SELECTED_MODEL_PATH)
     parser.add_argument("--test", type=Path, default=PROCESSED_PATHS["test"])
-    parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR / "metrics" / "final_test")
+    parser.add_argument("--output-dir", type=Path,
+                        help="Thư mục mới; mặc định tạo final_test_runs/<thời điểm UTC>.")
     parser.add_argument("--labels", type=Path)
     parser.add_argument("--label-source")
     args = parser.parse_args()
+    output_dir = args.output_dir or (RESULTS_DIR / "metrics" / "final_test_runs" /
+                                     datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     try:
-        evaluate_test(args.model, args.test, args.output_dir, args.labels, args.label_source)
+        evaluate_test(args.model, args.test, output_dir, args.labels, args.label_source)
     except (OSError, ValueError, TypeError, RuntimeError) as error:
         parser.exit(1, f"Không thể đánh giá test: {error}\n")
 

@@ -1,0 +1,25 @@
+﻿split,column,arrow_type
+train,id,string
+train,uit_id,string
+train,title,string
+train,context,string
+train,question,string
+train,answers,"struct<text: list<element: string>, answer_start: list<element: int32>>"
+train,is_impossible,bool
+train,plausible_answers,"struct<text: list<element: string>, answer_start: list<element: int32>>"
+validation,id,string
+validation,uit_id,string
+validation,title,string
+validation,context,string
+validation,question,string
+validation,answers,"struct<text: list<element: string>, answer_start: list<element: int32>>"
+validation,is_impossible,bool
+validation,plausible_answers,"struct<text: list<element: string>, answer_start: list<element: int32>>"
+test,id,string
+test,uit_id,string
+test,title,string
+test,context,string
+test,question,string
+test,answers,"struct<text: list<element: string>, answer_start: list<element: int32>>"
+test,is_impossible,bool
+test,plausible_answers,"struct<text: list<element: string>, answer_start: list<element: int32>>"

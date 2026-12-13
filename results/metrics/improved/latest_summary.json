@@ -1,0 +1,175 @@
+{
+  "name": "evidence_logreg_v1",
+  "threshold": 0.375,
+  "report_directory": "results/metrics/improved/20261213T042727298480Z",
+  "previous_validation": {
+    "n_samples": 3814,
+    "accuracy": 0.62139486103828,
+    "macro_f1": 0.561458951772569,
+    "precision_class_1": 0.38616251005631536,
+    "recall_class_1": 0.4134366925064599,
+    "f1_class_1": 0.39933444259567386,
+    "tn": 1890,
+    "fp": 763,
+    "fn": 681,
+    "tp": 480
+  },
+  "current_validation": {
+    "n_samples": 3814,
+    "accuracy": 0.6381751442055584,
+    "macro_f1": 0.5902813131997217,
+    "precision_class_1": 0.41882876204596,
+    "recall_class_1": 0.48664944013781225,
+    "f1_class_1": 0.450199203187251,
+    "tn": 1869,
+    "fp": 784,
+    "fn": 596,
+    "tp": 565
+  },
+  "controlled_groups": {
+    "missing_attribute": {
+      "n_samples": 150,
+      "accuracy": 1.0,
+      "macro_f1": 0.5,
+      "precision_class_1": 1.0,
+      "recall_class_1": 1.0,
+      "f1_class_1": 1.0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 150
+    },
+    "negation": {
+      "n_samples": 84,
+      "accuracy": 1.0,
+      "macro_f1": 0.5,
+      "precision_class_1": 1.0,
+      "recall_class_1": 1.0,
+      "f1_class_1": 1.0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 84
+    },
+    "supported": {
+      "n_samples": 144,
+      "accuracy": 0.9930555555555556,
+      "macro_f1": 0.49825783972125437,
+      "precision_class_1": 0.0,
+      "recall_class_1": 0.0,
+      "f1_class_1": 0.0,
+      "tn": 143,
+      "fp": 1,
+      "fn": 0,
+      "tp": 0
+    },
+    "supported_negation": {
+      "n_samples": 30,
+      "accuracy": 1.0,
+      "macro_f1": 0.5,
+      "precision_class_1": 0.0,
+      "recall_class_1": 0.0,
+      "f1_class_1": 0.0,
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0
+    },
+    "unrelated": {
+      "n_samples": 30,
+      "accuracy": 1.0,
+      "macro_f1": 0.5,
+      "precision_class_1": 1.0,
+      "recall_class_1": 1.0,
+      "f1_class_1": 1.0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 30
+    },
+    "wrong_entity": {
+      "n_samples": 120,
+      "accuracy": 1.0,
+      "macro_f1": 0.5,
+      "precision_class_1": 1.0,
+      "recall_class_1": 1.0,
+      "f1_class_1": 1.0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 120
+    }
+  },
+  "controlled_total": 558,
+  "controlled_correct": 557,
+  "regression_correct": 14,
+  "regression_total": 16,
+  "augmentation": {
+    "directory": "data/interim/evidence_augmentation/20261213T042727298480Z",
+    "annotation_crops": 6000,
+    "controlled_training": 2068,
+    "controlled_evaluation": 558,
+    "positive_crop_labels": "Inherited annotations; exact answer and question anchor checks, not manual semantic verification",
+    "controlled_labels": "Explicit checked fictional facts and reviewed counterfactual templates",
+    "hashes": {
+      "dev_controlled.parquet": "6a8048b53794b6902314e6953ec2966cfef2a985383b150614660bd58d4c978f",
+      "evaluation_controlled.parquet": "1084701a7ddcd1623fb0bcda598e62e20f2b07fdd9b844fe16783c21f76d595a",
+      "train_controlled.parquet": "c2301c75daa2d4c471632e5659cd1a7bb41722717a262bd52d8bca749cb65c8c",
+      "train_crops.parquet": "b493ec552f8626c6382abd86fbd46ee2a7aeb2da0e2c6d757b9e2ba300707b8e"
+    }
+  },
+  "acceptance": {
+    "passed": true,
+    "checks": {
+      "validation_macro_f1_within_half_percentage_point": true,
+      "validation_recall_not_lower": true,
+      "controlled_each_category_accuracy_at_least_80_percent": true,
+      "known_regressions_at_least_14_of_16": true,
+      "user_three_examples_correct": true
+    }
+  },
+  "published_artifact": {
+    "path": "models/selected/pipeline.joblib",
+    "sha256": "e28a9c39e6f79c2758330671beb30c5daddb0114cb3aa24584d9cc90a1e400f1"
+  },
+  "backup": "models/improved/20261213T042727298480Z/previous_selected",
+  "protocol": {
+    "fit": "original train plus train-only augmentation",
+    "configuration_and_threshold_selection": "context-grouped holdout inside train",
+    "validation": "historical acceptance benchmark, not independent test",
+    "controlled_evaluation": "held-out fictional entities and phrasing; artificial diagnostic suite",
+    "regression": "previously observed cases; acceptance only, excluded from fit",
+    "test_used": false,
+    "calibration_verified": false
+  },
+  "limitations": [
+    "Controlled data are artificial and their evaluation has been inspected during development.",
+    "Regression cases were previously observed and are not an independent benchmark.",
+    "Original test has no verified gold; no independent test claim.",
+    "Output probabilities have not been independently calibrated.",
+    "2 observed regression cases still fail; see failed_regressions."
+  ],
+  "failed_regressions": [
+    {
+      "case": "capital_supported",
+      "question": "Thủ đô của Việt Nam là gì?",
+      "context": "Hà Nội là thủ đô của Việt Nam.",
+      "is_impossible": 0,
+      "y_pred": 1
+    },
+    {
+      "case": "location_supported",
+      "question": "Trường Hoa Mai nằm ở đâu?",
+      "context": "Trường Hoa Mai nằm tại Hà Nội.",
+      "is_impossible": 0,
+      "y_pred": 1
+    }
+  ],
+  "verification": {
+    "existing_and_new_tests_passed": 98,
+    "final_affected_tests_passed": 12,
+    "actual_selected_model_ui_examples_passed": 3,
+    "streamlit_health_http": 200,
+    "previous_model_backup_hash_verified": true
+  }
+}

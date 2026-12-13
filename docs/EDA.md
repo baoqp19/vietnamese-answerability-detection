@@ -64,7 +64,7 @@ hiện tại không được dùng để lựa chọn mô hình hoặc ngưỡng
 
 ## Tái lập phân tích
 
-Môi trường thực nghiệm dùng Python 3.11.17. Phiên bản thư viện được lưu trong
+Lần xác minh ngày 11/12/2026 dùng Python 3.12.14. Phiên bản thư viện được lưu trong
 `requirements-lock.txt`; kernel `viquad-nlp` được đăng ký cục bộ trong `.venv`.
 
 ```powershell
@@ -75,6 +75,7 @@ Môi trường thực nghiệm dùng Python 3.11.17. Phiên bản thư viện đ
 ```
 
 Notebook [01_EDA.ipynb](../notebooks/01_EDA.ipynb) lưu bảng, biểu đồ và ví dụ
-từ train. Các bảng CSV và manifest được xuất vào `results/metrics/`, biểu đồ
-PNG vào `results/figures/`. Manifest ghi thời điểm chạy, phiên bản thư viện,
+từ train. Các bảng CSV và manifest được xuất vào `results/metrics/eda/`, biểu đồ
+PNG vào `results/figures/eda/`. Các sản phẩm này được giữ trong Git.
+Manifest ghi thời điểm chạy, phiên bản thư viện,
 số mẫu, kích thước và SHA-256 của từng file dữ liệu.

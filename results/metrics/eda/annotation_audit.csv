@@ -1,0 +1,4 @@
+﻿split,observed_label_classes,missing_labels,answers_missing,answers_with_text,label0_without_answer_text,label1_with_answer_text,plausible_answers_missing,plausible_answers_with_text,requires_annotation_review
+train,2,0,0,19238,0,0,19238,9216,False
+validation,2,0,0,2653,0,0,2653,1161,False
+test,1,0,7301,0,7301,0,7301,0,True

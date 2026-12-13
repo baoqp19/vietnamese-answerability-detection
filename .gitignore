@@ -41,6 +41,12 @@ htmlcov/
 !/results/metrics/experiments/
 !/results/metrics/experiments_smoke/
 !/results/metrics/final_test/
+!/results/metrics/analysis/
+!/results/metrics/improved/
+/results/metrics/improved/*
+!/results/metrics/improved/latest_summary.json
+!/results/metrics/eda/
+!/results/figures/eda/
 *.log
 
 # Bí mật và file tạm

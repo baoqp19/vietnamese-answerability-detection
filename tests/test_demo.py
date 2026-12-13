@@ -1,6 +1,7 @@
 """Kiểm tra giao diện Streamlit bằng artifact độc lập với dữ liệu thật."""
 
 from pathlib import Path
+import json
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -62,6 +63,17 @@ class DemoTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(any("Điểm quyết định" in metric.label for metric in app.metric))
         self.assertFalse(any("Xác suất" in metric.label for metric in app.metric))
+
+    def test_mismatched_selection_report_does_not_display_validation_metric(self):
+        model = train_model(build_experiment_pipeline(ExperimentConfig(min_df=1)), fixture())
+        joblib.dump(model, self.selected)
+        (self.models / "selection.json").write_text(json.dumps({
+            "name": "stale", "published_artifact": {"sha256": "wrong"},
+            "validation_metrics": {"macro_f1": 1.0}}), encoding="utf-8")
+        app = self.app()
+        self.assertFalse(app.exception)
+        self.assertFalse(any("Macro-F1" in metric.label for metric in app.metric))
+        self.assertTrue(any("Không đọc được báo cáo" in element.value for element in app.info))
 
 
 if __name__ == "__main__":

@@ -164,9 +164,11 @@ Runner tự kiểm tra:
 Kiểm thử còn chặn mọi lời gọi chuyển CSR sang dense khi fit/predict, kiểm tra
 token chỉ xuất hiện trong validation không vào từ vựng, metadata không vào
 đặc trưng, và chạy CLI dự đoán trong **tiến trình Python mới**.
-Toàn bộ **72 kiểm thử** của dự án đạt, gồm **22 kiểm thử baseline**. Cả ba
+Ở mốc hoàn tất baseline, **72 kiểm thử** của dự án đạt, gồm **22 kiểm thử baseline**. Cả ba
 notebook 04–06 đã thực thi đầy đủ và lưu đầu ra; notebook 05 chạy smoke rồi full,
 notebook 06 tính lại chỉ số và đối chiếu với báo cáo đã lưu.
+
+Trạng thái kiểm thử hiện tại nằm trong [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 ## 6. Chạy lại từ thư mục gốc
 

@@ -1,0 +1,4 @@
+﻿split,rows,columns,answerable,unanswerable,missing_label,unanswerable_pct,unique_contexts,duplicate_pair_rows,redundant_pair_rows,conflicting_pairs,missing_question,blank_question,missing_context,blank_context,missing_id,duplicate_id_rows,redundant_id_rows
+train,28454,8,19238,9216,0,32.38911928024179,4101,0,0,0,0,0,0,0,0,0,0
+validation,3814,8,2653,1161,0,30.440482433141057,557,0,0,0,0,0,0,0,0,0,0
+test,7301,8,7301,0,0,0.0,1241,220,110,0,0,0,0,0,0,0,0

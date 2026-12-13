@@ -12,9 +12,12 @@ from src.config import DATASET_PATHS, TARGET_COLUMN, TEXT_COLUMNS
 REQUIRED_COLUMNS = (*TEXT_COLUMNS, TARGET_COLUMN)
 
 
-def validate_frame(frame: pd.DataFrame, source: str = "dataset") -> None:
+def validate_frame(frame: pd.DataFrame, source: str = "dataset", require_labels: bool = True) -> None:
     """Kiểm tra schema và giá trị không rỗng, giữ nguyên các giá trị thiếu."""
-    missing = [column for column in REQUIRED_COLUMNS if column not in frame.columns]
+    if not frame.columns.is_unique:
+        raise ValueError(f"{source}: tên cột phải duy nhất.")
+    required = REQUIRED_COLUMNS if require_labels else TEXT_COLUMNS
+    missing = [column for column in required if column not in frame.columns]
     if missing:
         raise ValueError(f"{source}: thiếu cột bắt buộc: {', '.join(missing)}.")
     for column in TEXT_COLUMNS:
@@ -24,6 +27,8 @@ def validate_frame(frame: pd.DataFrame, source: str = "dataset") -> None:
             raise ValueError(
                 f"{source}: cột {column} có {int(invalid.sum())} giá trị không phải chuỗi."
             )
+    if TARGET_COLUMN not in frame:
+        return
     labels = frame[TARGET_COLUMN].dropna()
     valid = labels.map(
         lambda value: isinstance(value, (Real, np.bool_)) and value in (0, 1)
@@ -35,13 +40,13 @@ def validate_frame(frame: pd.DataFrame, source: str = "dataset") -> None:
         )
 
 
-def load_split(path: str | Path) -> pd.DataFrame:
+def load_split(path: str | Path, require_labels: bool = True) -> pd.DataFrame:
     """Đọc một file Parquet; không làm sạch hoặc thay đổi nhãn."""
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"Không tìm thấy file dữ liệu: {path}")
     frame = pd.read_parquet(path, engine="pyarrow")
-    validate_frame(frame, source=path.name)
+    validate_frame(frame, source=path.name, require_labels=require_labels)
     return frame
 
 

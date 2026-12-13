@@ -24,7 +24,7 @@ def main():
     st.title("Câu hỏi này có thể trả lời?")
     st.write("Nhập câu hỏi và đoạn văn để mô hình phân loại khả năng trả lời từ ngữ cảnh.")
     st.caption("Ứng dụng phân loại bằng chứng, không sinh câu trả lời. Dự đoán có thể sai.")
-    options = {"Mô hình được chọn trên validation": SELECTED_MODEL_PATH,
+    options = {"Mô hình hiện tại": SELECTED_MODEL_PATH,
                "Baseline · Logistic Regression": BASELINE_MODEL_PATH,
                "Baseline · Naive Bayes": MODELS_DIR / "experiments" / "baseline_nb" / "pipeline.joblib",
                "Baseline · Linear SVM": MODELS_DIR / "experiments" / "baseline_svm" / "pipeline.joblib"}
@@ -35,18 +35,23 @@ def main():
             st.error("Chưa có mô hình đã huấn luyện.")
             st.code("python -X utf8 -m scripts.run_experiments")
             st.stop()
-        choice = st.selectbox("Chọn mô hình", list(available), key="model_choice")
+        choice = st.selectbox("Chọn mô hình", list(available), key="model_choice_evidence_v1")
+        model_display = choice
         model_path = available[choice]
-        if choice == "Mô hình được chọn trên validation":
-            selection_path = RESULTS_DIR / "metrics" / "experiments" / "selection.json"
+        if choice == "Mô hình hiện tại":
+            selection_path = model_path.parent / "selection.json"
             if selection_path.is_file():
                 try:
                     selection = json.loads(selection_path.read_text(encoding="utf-8"))
+                    from scripts.run_baseline import _sha256
+                    if selection["published_artifact"]["sha256"] != _sha256(model_path):
+                        raise ValueError("Báo cáo không khớp artifact đang được chọn.")
                     st.write(f"Cấu hình: {selection['name']}")
+                    model_display = selection["name"]
                     st.metric("Macro-F1 validation", f"{selection['validation_metrics']['macro_f1']:.2%}")
                 except (OSError, ValueError, KeyError):
                     st.info("Không đọc được báo cáo validation.")
-        st.caption("Validation dùng để chọn mô hình và ngưỡng; điểm này chưa phải kết quả test độc lập.")
+        st.caption("Điểm validation là kết quả thực nghiệm; chưa phải đánh giá test độc lập.")
     try:
         pipeline = cached_model(str(model_path), model_path.stat().st_mtime_ns)
     except Exception as error:
@@ -65,19 +70,25 @@ def main():
                 with st.spinner("Đang phân loại…"):
                     result = predict_answerability(question, context, pipeline)
                 st.subheader("Kết quả phân loại")
+                st.caption(f"Mô hình đang dùng: {model_display}")
                 if result["label"]:
-                    st.warning(result["label_vi"])
+                    st.warning("Mô hình dự đoán: " + result["label_vi"])
                 else:
-                    st.success(result["label_vi"])
+                    st.success("Mô hình dự đoán: " + result["label_vi"])
                 if "probability_unanswerable" in result:
+                    probability = result["probability_unanswerable"]
+                    displayed_probability = (">99.9%" if probability > .999 else
+                                             "<0.1%" if probability < .001 else f"{probability:.1%}")
                     st.metric("Xác suất mô hình gán cho lớp thiếu bằng chứng",
-                              f"{result['probability_unanswerable']:.1%}")
+                              displayed_probability)
                     st.caption("Xác suất chưa được kiểm định calibration; nhãn dùng ngưỡng đã lưu trong mô hình.")
                 elif "decision_score" in result:
                     st.metric("Điểm quyết định cho lớp thiếu bằng chứng", f"{result['decision_score']:.3f}")
                     st.caption("Đây là điểm SVM, không phải xác suất.")
                 if "decision_threshold" in result:
                     st.caption(f"Ngưỡng quyết định: {result['decision_threshold']:.3f}")
+                elif "probability_unanswerable" in result:
+                    st.caption("Ngưỡng mặc định của baseline: 0.500")
             except (ValueError, TypeError, RuntimeError) as error:
                 st.error(f"Không thể dự đoán: {error}")
 

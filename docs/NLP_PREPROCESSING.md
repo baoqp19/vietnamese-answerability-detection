@@ -36,8 +36,9 @@ cách biểu diễn và vị trí khoảng trắng/dấu câu; bản gốc luôn
 
 `PreprocessingConfig` cho phép điều khiển từng tùy chọn; riêng tách từ yêu cầu
 `unicode_nfc=True` vì underthesea chuẩn hóa biểu diễn Unicode bên trong. Các cấu hình này
-chưa được xếp hạng theo chất lượng phân loại; cần thực nghiệm validation sau khi
-có mô hình. Không lựa chọn cấu hình dựa trên test.
+đã được đối chiếu trên validation trong [EXPERIMENTS.md](EXPERIMENTS.md).
+Chỉ so sánh tiền xử lý với cùng thuật toán/đặc trưng và ngưỡng mặc định;
+không kết luận từ số lượng token hoặc lựa chọn dựa trên test.
 
 Khi chưa tách từ, `text.split()` đếm **đơn vị cách trắng**, không tương đương số từ
 tiếng Việt (ví dụ `Việt Nam` có hai đơn vị). Sau tách từ, từ nhiều âm tiết được nối
@@ -141,6 +142,9 @@ Môi trường chạy: Python 3.12.0, underthesea 9.5.0, underthesea_core 3.3.2,
 pandas 3.1.1, pyarrow 26.0.1 và scikit-learn 1.9.1. Danh sách đầy đủ được chốt
 trong `requirements-lock.txt`; manifest ghi phiên bản cho từng lần xuất.
 
-Toàn bộ 50 kiểm thử của dự án đạt, gồm 23 kiểm thử tiền xử lý: dấu tổ hợp,
+Ở mốc hoàn tất bước tiền xử lý, 50 kiểm thử của dự án đạt, gồm 23 kiểm thử tiền xử lý: dấu tổ hợp,
 phủ định, số, tên riêng, ký tự `Ð/ð`, dấu `_` có sẵn, giá trị thiếu/rỗng,
 không làm thay đổi nguồn, sklearn clone/Pipeline, joblib và Parquet round-trip.
+
+Đây là số kiểm thử ở mốc lịch sử. Trạng thái xác minh hiện tại và lệnh chạy
+toàn bộ tests được ghi trong [REPRODUCIBILITY.md](REPRODUCIBILITY.md).

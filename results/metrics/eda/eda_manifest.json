@@ -1,0 +1,41 @@
+{
+  "generated_at_utc": "2026-12-11T15:57:37.443267+00:00",
+  "python": "3.12.14",
+  "packages": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  },
+  "datasets": {
+    "train": {
+      "file": "train-00000-of-00001.parquet",
+      "bytes": 5200852,
+      "sha256": "6e68a0c8fb6fa3c7f89e5b3825e3b3e96fd66913db89a9bdfcaf8fa2b5469e19",
+      "rows": 28454
+    },
+    "validation": {
+      "file": "validation-00000-of-00001.parquet",
+      "bytes": 734914,
+      "sha256": "8c81bdd75bd39eeff98df769f2282453397fa8c7004085e4fe3fc6e419733ae0",
+      "rows": 3814
+    },
+    "test": {
+      "file": "test-00000-of-00001.parquet",
+      "bytes": 1163726,
+      "sha256": "e6453e0fa0bc94128579b37a9ca4e8381c5301960944ca6399dccc85a785a805",
+      "rows": 7301
+    }
+  },
+  "length_unit": "characters and whitespace-separated units; no word segmentation",
+  "test_usage": "descriptive statistics only; no model fitting or selection",
+  "figures": [
+    "label_distribution.png",
+    "text_length_distribution.png",
+    "text_length_by_label.png"
+  ],
+  "annotation_review_splits": [
+    "test"
+  ]
+}

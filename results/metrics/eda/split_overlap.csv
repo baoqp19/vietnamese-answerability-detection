@@ -1,0 +1,13 @@
+﻿left_split,right_split,field,left_unique,right_unique,shared_unique
+train,validation,context,4101,557,0
+train,validation,question_context,28454,3814,0
+train,validation,id,28454,3814,1223
+train,validation,uit_id,28454,3814,3813
+train,test,context,4101,1241,449
+train,test,question_context,28454,7191,2
+train,test,id,28454,7301,3855
+train,test,uit_id,28454,7301,7300
+validation,test,context,557,1241,133
+validation,test,question_context,3814,7191,0
+validation,test,id,3814,7301,1550
+validation,test,uit_id,3814,7301,3814

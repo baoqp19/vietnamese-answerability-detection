@@ -41,7 +41,8 @@ def experiment_plan():
 
 def feature_key(config):
     return (config.preprocessing, config.representation, config.analyzer, config.ngram_range,
-            config.max_features, config.min_df, config.max_df, config.input_fields, config.relational)
+            config.max_features, config.min_df, config.max_df, config.sublinear_tf,
+            config.input_fields, config.relational)
 
 
 def select_threshold(labels, scores, score_kind):
